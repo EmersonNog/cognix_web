@@ -1,0 +1,424 @@
+<style>
+#mapa-mental .mm-wrap { display: grid; grid-template-columns: minmax(0, 410px) minmax(0, 680px); justify-content: space-between; align-items: center; gap: 56px; }
+#mapa-mental .lead { max-width: 410px; }
+#mapa-mental .mm-list { list-style: none; display: grid; gap: 14px; margin-top: 28px; }
+#mapa-mental .mm-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 17px; font-weight: 600; line-height: 1.4; }
+#mapa-mental .mm-ck { flex: none; width: 26px; height: 26px; border-radius: 7px; background: var(--lime); border: 2px solid var(--ink); display: grid; place-items: center; color: var(--ink); }
+#mapa-mental .mm-ck svg { width: 15px; height: 15px; }
+#mapa-mental .mm-prem { display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; padding: 7px 12px; border-radius: 999px; background: var(--ink); color: var(--on-dark); font-size: 13px; font-weight: 700; }
+#mapa-mental .mm-prem i { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); }
+#mapa-mental .mm-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+
+/* Barra acima do cartão */
+#mapa-mental .mm-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+#mapa-mental .mm-subjects { display: flex; flex-wrap: wrap; gap: 6px; }
+#mapa-mental .mm-subj { height: 36px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface); font-size: 13.5px; font-weight: 700; color: var(--ink); transition: transform .15s, background .15s, border-color .15s; }
+#mapa-mental .mm-subj:hover { border-color: var(--ink); transform: translateY(-1px); }
+#mapa-mental .mm-subj:active { transform: translateY(1px) scale(.97); }
+#mapa-mental .mm-subj[aria-pressed="true"] { background: var(--ink); color: var(--lime); border-color: var(--ink); }
+#mapa-mental .mm-lockt { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--muted); }
+#mapa-mental .mm-sw { position: relative; width: 40px; height: 24px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border-strong); transition: background .2s; }
+#mapa-mental .mm-sw::after { content: ''; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: var(--surface); box-shadow: 0 1px 3px rgba(27,29,31,.3); transition: transform .2s; }
+#mapa-mental .mm-sw[aria-pressed="true"] { background: var(--ink); }
+#mapa-mental .mm-sw[aria-pressed="true"]::after { transform: translateX(16px); background: var(--lime); }
+
+/* Cartão do app */
+#mapa-mental .mm-stage { position: relative; min-width: 0; }
+#mapa-mental .mm-wrap > div { min-width: 0; }
+#mapa-mental .mm-glow { position: absolute; left: 50%; top: 55%; width: 115%; height: 105%; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(198,255,0,.45), rgba(198,255,0,.14) 55%, transparent); pointer-events: none; }
+#mapa-mental .mm-device { position: relative; padding: 10px; border-radius: 34px; background: var(--ink); box-shadow: var(--shadow); }
+#mapa-mental .mm-app { position: relative; overflow: hidden; border-radius: 26px; background: var(--surface); font-family: var(--font-mock); color: var(--ink); }
+#mapa-mental .mm-status { display: flex; justify-content: space-between; align-items: center; padding: 10px 20px 0; font-size: 13px; font-weight: 800; }
+#mapa-mental .mm-status i { width: 22px; height: 11px; border-radius: 3px; border: 1.5px solid var(--ink); position: relative; }
+#mapa-mental .mm-status i::after { content: ''; position: absolute; inset: 1.5px 4px 1.5px 1.5px; background: var(--ink); border-radius: 1px; }
+#mapa-mental .mm-head { display: flex; align-items: center; gap: 10px; padding: 10px 18px 0; }
+#mapa-mental .mm-head svg { width: 20px; height: 20px; }
+#mapa-mental .mm-head b { font-size: 18px; font-weight: 800; }
+#mapa-mental .mm-subjrow { display: flex; align-items: center; gap: 12px; margin: 12px 18px 0; padding: 10px; border-radius: 16px; border: 1px solid var(--surface-2); }
+#mapa-mental .mm-thumb { flex: none; width: 46px; height: 46px; border-radius: 11px; overflow: hidden; }
+#mapa-mental .mm-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+#mapa-mental .mm-subjrow:hover .mm-thumb img { transform: scale(1.03); }
+#mapa-mental .mm-sname { min-width: 0; font-family: var(--font-serif); font-weight: 700; font-size: 14px; line-height: 1.15; letter-spacing: .03em; text-transform: uppercase; }
+#mapa-mental .mm-stats { display: flex; gap: 14px; margin-left: auto; text-align: right; }
+#mapa-mental .mm-stats div { min-width: 0; }
+#mapa-mental .mm-stats small { display: block; font-size: 10.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+#mapa-mental .mm-stats b { display: block; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#mapa-mental .mm-stats .is-pct b { background: var(--lime); padding: 0 5px; border-radius: 5px; }
+#mapa-mental .mm-hint { display: flex; align-items: center; gap: 6px; margin: 10px 18px 0; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+#mapa-mental .mm-hint svg { width: 14px; height: 14px; }
+
+/* Mapa */
+#mapa-mental .mm-view { position: relative; height: 560px; margin-top: 8px; overflow: hidden; cursor: grab; touch-action: none; background: radial-gradient(rgba(27,29,31,.08) 1px, transparent 1.2px) 0 0 / 18px 18px, var(--bg-2); border-top: 1px solid var(--surface-2); user-select: none; -webkit-user-select: none; }
+#mapa-mental .mm-view.is-drag { cursor: grabbing; }
+#mapa-mental .mm-canvas { position: absolute; left: 0; top: 0; width: 2400px; height: 1600px; transform-origin: 0 0; }
+#mapa-mental .mm-canvas.is-ease { transition: transform .35s ease; }
+#mapa-mental .mm-svg { position: absolute; left: 0; top: 0; width: 2400px; height: 1600px; max-width: none; overflow: visible; pointer-events: none; }
+#mapa-mental .mm-svg path { fill: none; stroke: rgba(95,99,104,.45); stroke-width: 1.4; transition: opacity .25s; }
+#mapa-mental .mm-svg path.is-hidden { opacity: 0; }
+#mapa-mental .mm-node { position: absolute; width: max-content; max-width: 220px; padding: 9px 13px; border-radius: 12px; background: #fff; border: 1px solid #E3E4E0; font-family: var(--font-mock); font-size: 13.5px; font-weight: 600; line-height: 1.3; color: var(--ink); text-align: left; white-space: normal; transition: left .3s ease, top .3s ease, opacity .25s ease, transform .25s ease, border-color .15s, box-shadow .15s; box-shadow: 0 2px 6px -3px rgba(27,29,31,.15); }
+#mapa-mental .mm-node:hover { border-color: var(--border-strong); }
+#mapa-mental .mm-node.is-sel { border: 2px solid var(--ink); padding: 8px 12px; }
+#mapa-mental .mm-node.is-root { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 800; font-size: 14.5px; padding: 12px 16px; }
+#mapa-mental .mm-node.is-root.is-sel { box-shadow: 0 0 0 3px var(--lime); padding: 12px 16px; border-width: 1px; }
+#mapa-mental .mm-node.is-l1 { font-weight: 800; padding-right: 30px; }
+#mapa-mental .mm-node.is-l1.is-sel { padding-right: 29px; }
+#mapa-mental .mm-node .mm-tg { position: absolute; right: 8px; top: 50%; width: 16px; height: 16px; margin-top: -8px; border-radius: 5px; background: var(--lime); border: 1.5px solid var(--ink); display: grid; place-items: center; font-size: 12px; font-weight: 900; line-height: 1; }
+#mapa-mental .mm-node.is-hidden { opacity: 0; transform: scale(.6); pointer-events: none; }
+#mapa-mental .mm-node.is-pop { animation: mm-pop .35s ease both; }
+#mapa-mental .mm-zoom { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 6px; z-index: 3; }
+#mapa-mental .mm-zoom button { height: 34px; min-width: 34px; padding: 0 10px; border-radius: 10px; background: #fff; border: 1px solid var(--border-strong); font-size: 13px; font-weight: 800; color: var(--ink); display: grid; place-items: center; transition: transform .15s; }
+#mapa-mental .mm-zoom button:hover { transform: translateY(-1px); border-color: var(--ink); }
+#mapa-mental .mm-zoom button:active { transform: translateY(1px) scale(.96); }
+#mapa-mental .mm-zoom svg { width: 16px; height: 16px; }
+
+/* Estado fechado */
+#mapa-mental .mm-lock { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; padding: 24px; text-align: center; background: rgba(246,247,244,.96); opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+#mapa-mental .mm-lock.is-on { opacity: 1; visibility: visible; }
+#mapa-mental .mm-lock-in { max-width: 320px; }
+#mapa-mental .mm-lock-ic { width: 56px; height: 56px; margin: 0 auto; border-radius: 16px; background: var(--ink); color: var(--lime); display: grid; place-items: center; }
+#mapa-mental .mm-lock-ic svg { width: 26px; height: 26px; }
+#mapa-mental .mm-lock h3 { margin-top: 14px; font-size: 18px; font-weight: 800; }
+#mapa-mental .mm-lock p { margin-top: 6px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+#mapa-mental .mm-lock .btn { margin-top: 16px; padding: 13px 22px; font-size: 14.5px; }
+#mapa-mental .mm-prog { height: 8px; margin-top: 14px; border-radius: 999px; background: var(--surface-2); overflow: hidden; opacity: 0; transition: opacity .2s; }
+#mapa-mental .mm-prog i { display: block; width: 0; height: 100%; background: var(--ink); border-radius: inherit; }
+#mapa-mental .mm-lock.is-run .mm-prog { opacity: 1; }
+#mapa-mental .mm-lock.is-run .mm-prog i { width: 100%; transition: width .9s ease; }
+#mapa-mental .mm-progt { margin-top: 6px; font-size: 12px; font-weight: 700; color: var(--muted); min-height: 16px; font-variant-numeric: tabular-nums; }
+
+@keyframes mm-pop { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
+@media (max-width: 1100px) { #mapa-mental .mm-wrap { grid-template-columns: 1fr; gap: 40px; } }
+@media (max-width: 620px) {
+  #mapa-mental .mm-device { padding: 7px; border-radius: 28px; }
+  #mapa-mental .mm-app { border-radius: 22px; }
+  #mapa-mental .mm-view { height: 380px; }
+  #mapa-mental .mm-subjrow { flex-wrap: wrap; }
+  #mapa-mental .mm-stats { width: 100%; margin-left: 0; display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 6px 10px; text-align: left; }
+  #mapa-mental .mm-stats small { font-size: 9.5px; white-space: nowrap; line-height: 1.2; }
+  #mapa-mental .mm-stats .is-pct small { font-size: 0; }
+  #mapa-mental .mm-stats .is-pct small::before { content: "Aproveit."; font-size: 9.5px; }
+  #mapa-mental .mm-stats div:last-child small { font-size: 0; }
+  #mapa-mental .mm-stats div:last-child small::before { content: "Últ. atividade"; font-size: 9.5px; }
+  #mapa-mental .mm-stats b { font-size: 14px; }
+  #mapa-mental .mm-subjects { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; width: 100%; scrollbar-width: none; }
+  #mapa-mental .mm-subjects::-webkit-scrollbar { display: none; }
+  #mapa-mental .mm-zoom button[data-mm-fit] { padding: 0 8px; font-size: 12px; }
+  #mapa-mental .mm-subj { flex: none; }
+}
+</style>
+
+<section class="section" id="mapa-mental">
+  <div class="container mm-wrap">
+    <div>
+      <p class="eyebrow">Mapa mental</p>
+      <h2 class="h2">Seu <span class="hl">mapa mental</span> de cada matéria.</h2>
+      <p class="lead">Montado a partir das suas respostas, ele mostra o que revisar antes da prova. Termine uma rodada da matéria e o mapa abre.</p>
+      <ul class="mm-list">
+        <li><span class="mm-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Conceitos centrais e aplicações</li>
+        <li><span class="mm-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Os padrões de questão da FGV que mais te pegam</li>
+        <li><span class="mm-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Pontos de revisão antes da prova</li>
+      </ul>
+      <p class="mm-prem"><i></i>Disponível com um plano ativo</p>
+      <div class="mm-cta">
+        <a class="btn btn-primary" href="#oferta" data-checkout="prelancamento-60d">Garantir por R$ 47</a>
+        <a class="btn btn-ghost" href="#modelos">Ver as 17 matérias</a>
+      </div>
+    </div>
+
+    <!-- Exemplo ilustrativo: no app, o mapa de cada matéria é montado a partir das respostas de cada aluno.
+         Os itens abaixo são tópicos usuais do edital da 1ª fase, e os números de tentativas/acertos são de exemplo. -->
+    <div class="mm-stage" data-mm>
+      <div class="mm-bar">
+        <div class="mm-subjects" role="group" aria-label="Escolha a matéria" data-mm-subjects></div>
+        <span class="mm-lockt">Ver mapa fechado <button type="button" class="mm-sw" aria-pressed="false" aria-label="Ver mapa fechado" data-mm-locktoggle></button></span>
+      </div>
+      <span class="mm-glow" aria-hidden="true"></span>
+      <div class="mm-device">
+        <div class="mm-app">
+          <div class="mm-status"><span>9:41</span><i aria-hidden="true"></i></div>
+          <div class="mm-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><b>Mapa mental</b></div>
+          <div class="mm-subjrow">
+            <span class="mm-thumb"><img src="assets/cognix/covers/etica_profissional.jpg" alt="" data-mm-cover></span>
+            <span class="mm-sname" data-mm-sname>Ética Profissional</span>
+            <div class="mm-stats">
+              <div><small>Tentativas</small><b data-mm-s="t">0</b></div>
+              <div><small>Acertos</small><b data-mm-s="a">0</b></div>
+              <div class="is-pct"><small>Aproveitamento</small><b data-mm-s="p">0%</b></div>
+              <div><small>Última atividade</small><b data-mm-s="u">hoje</b></div>
+            </div>
+          </div>
+          <p class="mm-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></svg>Arraste e aproxime para explorar.</p>
+
+          <div class="mm-view" data-mm-view>
+            <div class="mm-canvas" data-mm-canvas><svg class="mm-svg" data-mm-svg width="1" height="1"></svg></div>
+            <div class="mm-zoom">
+              <button type="button" data-mm-zoom="-1" aria-label="Diminuir zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+              <button type="button" data-mm-zoom="1" aria-label="Aumentar zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+              <button type="button" data-mm-fit>Centralizar</button>
+            </div>
+            <div class="mm-lock" data-mm-lock aria-hidden="true">
+              <div class="mm-lock-in">
+                <div class="mm-lock-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+                <h3>Seu mapa ainda está fechado.</h3>
+                <p>Termine uma rodada de <b data-mm-lockname>Ética Profissional</b> para liberar.</p>
+                <div class="mm-prog"><i></i></div>
+                <p class="mm-progt" data-mm-progt></p>
+                <button type="button" class="btn btn-primary" data-mm-unlock>Liberar com uma rodada</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    var root = document.querySelector('#mapa-mental [data-mm]');
+    if (!root) return;
+    var T = ['Conceitos centrais', 'Aplicações', 'Padrões de questão', 'Pontos de revisão'];
+    var SUBJ = [
+      { n: 'Ética Profissional', img: 'etica_profissional', s: [24, 19, 79, 'hoje'], k: [
+        ['Estatuto da OAB', 'Código de Ética e Disciplina', 'Inscrição na OAB'],
+        ['Honorários advocatícios', 'Sociedade de advogados', 'Publicidade na advocacia'],
+        ['Infrações e sanções', 'Incompatibilidade x impedimento', 'Sigilo profissional'],
+        ['Processo disciplinar', 'Direitos e prerrogativas', 'Mandato judicial'] ] },
+      { n: 'Direito Constitucional', img: 'direito_constitucional', s: [30, 21, 70, 'ontem'], k: [
+        ['Direitos fundamentais', 'Organização do Estado', 'Poder constituinte'],
+        ['Remédios constitucionais', 'Processo legislativo', 'Organização dos Poderes'],
+        ['Controle de constitucionalidade', 'Competências dos entes', 'Nacionalidade'],
+        ['Emendas e cláusulas pétreas', 'Direitos políticos', 'Ordem social'] ] },
+      { n: 'Direito Civil', img: 'direito_civil', s: [20, 11, 55, 'há 2 dias'], k: [
+        ['Pessoas e capacidade', 'Bens', 'Negócio jurídico'],
+        ['Contratos', 'Responsabilidade civil', 'Direitos reais'],
+        ['Prescrição e decadência', 'Família e sucessões', 'Obrigações'],
+        ['Posse e propriedade', 'Defeitos do negócio jurídico', 'Contratos em espécie'] ] },
+      { n: 'Direito Penal', img: 'direito_penal', s: [18, 11, 61, 'hoje'], k: [
+        ['Princípios penais', 'Teoria do crime', 'Aplicação da lei penal'],
+        ['Concurso de pessoas', 'Penas e dosimetria', 'Crimes contra a pessoa'],
+        ['Excludentes de ilicitude', 'Crimes contra o patrimônio', 'Extinção da punibilidade'],
+        ['Tentativa e consumação', 'Erro de tipo x erro de proibição', 'Prescrição penal'] ] },
+      { n: 'Processo Civil', img: 'direito_processual_civil', s: [16, 10, 63, 'há 3 dias'], k: [
+        ['Normas fundamentais do CPC', 'Jurisdição e competência', 'Partes e procuradores'],
+        ['Tutela provisória', 'Procedimento comum', 'Cumprimento de sentença'],
+        ['Recursos', 'Prazos processuais', 'Intervenção de terceiros'],
+        ['Precedentes', 'Execução', 'Provas'] ] }
+    ];
+    var view = root.querySelector('[data-mm-view]'), canvas = root.querySelector('[data-mm-canvas]'), svg = root.querySelector('[data-mm-svg]');
+    var lock = root.querySelector('[data-mm-lock]'), lockT = root.querySelector('[data-mm-locktoggle]');
+    var LEVEL_GAP = 56, MARGIN = 26, LEAF_GAP = 12;
+    var tree = null, cam = { x: 0, y: 0, s: 1 }, cur = 0, sel = null;
+    var NS = 'http://www.w3.org/2000/svg';
+
+    function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
+    function apply(ease) {
+      canvas.classList.toggle('is-ease', !!ease);
+      canvas.style.transform = 'translate(' + cam.x + 'px,' + cam.y + 'px) scale(' + cam.s + ')';
+    }
+
+    function build(i) {
+      cur = i;
+      var d = SUBJ[i];
+      canvas.querySelectorAll('.mm-node').forEach(function (n) { n.remove(); });
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      tree = { t: d.n, depth: 0, open: true, kids: T.map(function (t, k) {
+        return { t: t, depth: 1, open: true, kids: d.k[k].map(function (x) { return { t: x, depth: 2, kids: [] }; }) };
+      }) };
+      (function make(n, parent) {
+        n.parent = parent;
+        var b = el('button', 'mm-node' + (n.depth === 0 ? ' is-root' : n.depth === 1 ? ' is-l1' : ''), n.t);
+        b.type = 'button';
+        if (n.depth === 1) { var tg = el('span', 'mm-tg', '−'); tg.setAttribute('aria-hidden', 'true'); b.appendChild(tg); b.setAttribute('aria-expanded', 'true'); }
+        b._n = n; n.el = b; canvas.appendChild(b);
+        if (parent) { n.path = document.createElementNS(NS, 'path'); n.path.setAttribute('fill', 'none'); n.path.setAttribute('stroke', 'rgba(95,99,104,.45)'); n.path.setAttribute('stroke-width', '1.4'); svg.appendChild(n.path); }
+        n.kids.forEach(function (k) { make(k, n); });
+      })(tree, null);
+      sel = null;
+      root.querySelector('[data-mm-sname]').textContent = d.n;
+      root.querySelector('[data-mm-lockname]').textContent = d.n;
+      var cov = root.querySelector('[data-mm-cover]'); cov.src = 'assets/cognix/covers/' + d.img + '.jpg';
+      ['t', 'a', 'p', 'u'].forEach(function (k, j) { root.querySelector('[data-mm-s="' + k + '"]').textContent = d.s[j] + (k === 'p' ? '%' : ''); });
+      layout(true);
+      fit(false);
+    }
+
+    function visibleKids(n) { return n.open ? n.kids : []; }
+    function layout(instant) {
+      // larguras por nível (só nós visíveis), layout para a direita
+      var maxW = [0, 0, 0];
+      (function w(n) { n.w = n.el.offsetWidth; n.h = n.el.offsetHeight; maxW[n.depth] = Math.max(maxW[n.depth], n.w); n.kids.forEach(w); })(tree);
+      var colX = [0, maxW[0] + LEVEL_GAP * 1.6, 0]; colX[2] = colX[1] + maxW[1] + LEVEL_GAP;
+      var y = 0;
+      function place(n) {
+        var vk = visibleKids(n);
+        if (!vk.length) { n.y = y + n.h / 2; y += n.h + (n.depth === 2 ? LEAF_GAP : MARGIN); return; }
+        var start = y;
+        vk.forEach(place);
+        var first = vk[0], last = vk[vk.length - 1];
+        n.y = (first.y + last.y) / 2;
+        if (n.depth === 1) y = Math.max(y, start + n.h) + MARGIN - LEAF_GAP;
+      }
+      place(tree);
+      (function pos(n, hidden, px, py) {
+        n.x = colX[n.depth];
+        var hide = hidden;
+        if (hide) { n.x = px; n.y = py; }
+        n.el.classList.toggle('is-hidden', hide);
+        n.el.tabIndex = hide ? -1 : 0;
+        if (instant) n.el.style.transition = 'none';
+        n.el.style.left = n.x + 'px';
+        n.el.style.top = (n.y - n.h / 2) + 'px';
+        if (instant) { void n.el.offsetWidth; n.el.style.transition = ''; }
+        if (n.path) n.path.classList.toggle('is-hidden', hide);
+        n.kids.forEach(function (k) { pos(k, hide || !n.open, n.x, n.y); });
+      })(tree, false);
+      if (instant) draw(); else animateLinks();
+    }
+
+    function draw() {
+      var maxX = 0, maxY = 0;
+      (function d(n) {
+        var r = n.el, x = r.offsetLeft, yy = r.offsetTop, w = r.offsetWidth, h = r.offsetHeight;
+        maxX = Math.max(maxX, x + w); maxY = Math.max(maxY, yy + h);
+        n.kids.forEach(function (k) {
+          var kx = k.el.offsetLeft, ky = k.el.offsetTop + k.el.offsetHeight / 2;
+          var sx = x + w, sy = yy + h / 2, mx = (sx + kx) / 2;
+          k.path.setAttribute('d', 'M' + sx + ',' + sy + ' C' + mx + ',' + sy + ' ' + mx + ',' + ky + ' ' + kx + ',' + ky);
+          d(k);
+        });
+      })(tree);
+      svg.setAttribute('width', Math.max(2400, maxX + 20)); svg.setAttribute('height', Math.max(1600, maxY + 20));
+    }
+    function animateLinks() {
+      var t0 = performance.now();
+      (function f(t) { draw(); if (t - t0 < 380) requestAnimationFrame(f); })(t0);
+    }
+
+    function bounds() {
+      var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+      (function b(n) {
+        if (n.el.classList.contains('is-hidden')) return;
+        x0 = Math.min(x0, n.x); y0 = Math.min(y0, n.y - n.h / 2);
+        x1 = Math.max(x1, n.x + n.w); y1 = Math.max(y1, n.y + n.h / 2);
+        n.kids.forEach(b);
+      })(tree);
+      return { x0: x0, y0: y0, x1: x1, y1: y1 };
+    }
+    function fit(ease) {
+      var b = bounds(), pad = 28, vw = view.clientWidth, vh = view.clientHeight - 40;
+      if (!vw || !vh) return;
+      var minS = vw >= 560 ? .85 : .72;
+      var s = Math.min(1, (vw - pad * 2) / (b.x1 - b.x0), (vh - pad * 2) / (b.y1 - b.y0));
+      s = Math.max(minS, s);
+      cam.s = s;
+      var cw = (b.x1 - b.x0) * s, ch = (b.y1 - b.y0) * s;
+      cam.x = cw <= vw - pad * 2 ? (vw - cw) / 2 - b.x0 * s : pad - tree.x * s;
+      cam.y = ch <= vh - pad * 2 ? (vh - ch) / 2 - b.y0 * s + 6 : vh / 2 - tree.y * s;
+      apply(ease);
+    }
+    function zoomAt(f, px, py, ease) {
+      var ns = Math.min(2, Math.max(.4, cam.s * f));
+      cam.x = px - (px - cam.x) * (ns / cam.s);
+      cam.y = py - (py - cam.y) * (ns / cam.s);
+      cam.s = ns; apply(ease);
+    }
+
+    // seleção / recolher
+    canvas.addEventListener('click', function (e) {
+      if (moved) return;
+      var b = e.target.closest('.mm-node'); if (!b) return;
+      var n = b._n;
+      if (sel) sel.el.classList.remove('is-sel');
+      sel = n; b.classList.add('is-sel');
+      if (n.depth === 1) {
+        n.open = !n.open;
+        b.setAttribute('aria-expanded', n.open ? 'true' : 'false');
+        b.querySelector('.mm-tg').textContent = n.open ? '−' : '+';
+        layout(false);
+      }
+    });
+
+    // pan e pinça
+    var pts = {}, moved = false, last = null, pinch = null;
+    view.addEventListener('pointerdown', function (e) {
+      if (e.target.closest('.mm-zoom, .mm-lock')) return;
+      pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+      moved = false; canvas.classList.remove('is-ease');
+      var ids = Object.keys(pts);
+      if (ids.length === 1) last = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY };
+      if (ids.length === 2) { var a = pts[ids[0]], c = pts[ids[1]]; pinch = Math.hypot(a.x - c.x, a.y - c.y); }
+    });
+    view.addEventListener('pointermove', function (e) {
+      if (!pts[e.pointerId]) return;
+      pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var ids = Object.keys(pts);
+      if (ids.length === 2 && pinch) {
+        var a = pts[ids[0]], c = pts[ids[1]], d = Math.hypot(a.x - c.x, a.y - c.y), r = view.getBoundingClientRect();
+        zoomAt(d / pinch, (a.x + c.x) / 2 - r.left, (a.y + c.y) / 2 - r.top);
+        pinch = d; moved = true; return;
+      }
+      if (!last) return;
+      if (!moved && Math.hypot(e.clientX - last.sx, e.clientY - last.sy) > 4) { moved = true; view.classList.add('is-drag'); try { view.setPointerCapture(e.pointerId); } catch (_) {} }
+      if (moved) { cam.x += e.clientX - last.x; cam.y += e.clientY - last.y; apply(); }
+      last.x = e.clientX; last.y = e.clientY;
+    });
+    function up(e) {
+      delete pts[e.pointerId];
+      if (Object.keys(pts).length < 2) pinch = null;
+      if (!Object.keys(pts).length) { last = null; view.classList.remove('is-drag'); setTimeout(function () { moved = false; }, 0); }
+    }
+    view.addEventListener('pointerup', up); view.addEventListener('pointercancel', up);
+    view.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      var r = view.getBoundingClientRect();
+      zoomAt(Math.exp(-e.deltaY * 0.0015), e.clientX - r.left, e.clientY - r.top);
+    }, { passive: false });
+    root.querySelectorAll('[data-mm-zoom]').forEach(function (b) {
+      b.addEventListener('click', function () { zoomAt(+b.getAttribute('data-mm-zoom') > 0 ? 1.25 : 0.8, view.clientWidth / 2, view.clientHeight / 2, true); });
+    });
+    root.querySelector('[data-mm-fit]').addEventListener('click', function () { fit(true); });
+
+    // matérias
+    var chips = root.querySelector('[data-mm-subjects]');
+    SUBJ.forEach(function (d, i) {
+      var b = el('button', 'mm-subj', d.n); b.type = 'button'; b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        chips.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        build(i); pop();
+      });
+      chips.appendChild(b);
+    });
+
+    // estado fechado
+    var unlockBtn = root.querySelector('[data-mm-unlock]'), progT = root.querySelector('[data-mm-progt]');
+    function setLock(on) {
+      lockT.setAttribute('aria-pressed', on ? 'true' : 'false');
+      lock.classList.toggle('is-on', on); lock.setAttribute('aria-hidden', on ? 'false' : 'true');
+      lock.classList.remove('is-run'); progT.textContent = ''; unlockBtn.disabled = false;
+    }
+    function pop() {
+      var all = canvas.querySelectorAll('.mm-node:not(.is-hidden)');
+      all.forEach(function (n, i) { n.classList.remove('is-pop'); void n.offsetWidth; n.style.animationDelay = (i * 25) + 'ms'; n.classList.add('is-pop'); });
+      setTimeout(function () { all.forEach(function (n) { n.classList.remove('is-pop'); n.style.animationDelay = ''; }); }, 900);
+    }
+    lockT.addEventListener('click', function () { setLock(lockT.getAttribute('aria-pressed') !== 'true'); });
+    unlockBtn.addEventListener('click', function () {
+      unlockBtn.disabled = true; lock.classList.add('is-run');
+      var q = 0, iv = setInterval(function () {
+        q++; progT.textContent = 'Rodada: ' + q + '/10 questões';
+        if (q >= 10) {
+          clearInterval(iv); progT.textContent = 'Rodada concluída. Mapa liberado.';
+          setTimeout(function () { setLock(false); fit(true); pop(); }, 350);
+        }
+      }, 90);
+    });
+
+    build(0);
+    function refresh() { layout(true); fit(false); }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
+    if (window.ResizeObserver) { var lw = 0; new ResizeObserver(function () { if (view.clientWidth && view.clientWidth !== lw) { lw = view.clientWidth; refresh(); } }).observe(view); }
+    if (window.IntersectionObserver) { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { refresh(); io.disconnect(); } }); io.observe(view); }
+    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { fit(false); }, 150); });
+  })();
+  </script>
+</section>

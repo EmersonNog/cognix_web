@@ -1,0 +1,105 @@
+<style>
+  #prova-social { position: relative; overflow: hidden; padding: 140px 0; background: var(--ink); color: var(--on-dark); text-align: center; isolation: isolate; }
+  #prova-social::before { content: ''; position: absolute; z-index: -1; left: 50%; top: 58%; width: min(900px, 120vw); height: 360px; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(198,255,0,.16), transparent); }
+  #prova-social .ps-wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+  #prova-social .ps-eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--on-dark-muted); }
+  #prova-social .ps-title { margin-top: 22px; font-family: var(--font-display); font-weight: 400; font-size: clamp(40px, 6.4vw, 92px); line-height: 1.02; letter-spacing: -.035em; color: var(--on-dark); }
+  #prova-social .ps-title span { display: block; color: var(--lime); text-shadow: 0 0 22px rgba(198,255,0,.55), 0 0 60px rgba(198,255,0,.3); }
+  #prova-social .ps-text { max-width: 620px; margin: 30px auto 0; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.55; color: var(--on-dark-muted); }
+  #prova-social .ps-text b { color: var(--on-dark); }
+  #prova-social .ps-switch { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 40px; padding: 4px; border-radius: 999px; background: rgba(244,245,242,.08); border: 1px solid rgba(244,245,242,.16); }
+  #prova-social .ps-switch button { min-width: 120px; padding: 10px 20px; border-radius: 999px; font-size: 15px; font-weight: 800; color: var(--on-dark-muted); transition: background .2s, color .2s; }
+  #prova-social .ps-switch button:hover { color: var(--on-dark); }
+  #prova-social .ps-switch [aria-selected="true"] { background: var(--lime); color: var(--ink); }
+  #prova-social .ps-switch [data-ps="h"][aria-selected="true"] { background: var(--on-dark); }
+  #prova-social .ps-panel { max-width: 560px; min-height: 196px; margin: 22px auto 0; padding: 26px 24px; border-radius: 22px; background: var(--ink-2); border: 1px solid rgba(244,245,242,.1); }
+  #prova-social .ps-clock { font-family: var(--font-display); font-size: clamp(48px, 8vw, 72px); line-height: 1.05; letter-spacing: -.02em; color: var(--on-dark-muted); font-variant-numeric: tabular-nums; }
+  #prova-social .ps-cap { margin-top: 12px; font-size: 16px; color: var(--on-dark-muted); }
+  #prova-social .ps-cap b { color: var(--lime); }
+  #prova-social .ps-cap.is-done { color: var(--on-dark); font-weight: 700; }
+  #prova-social .ps-score { font-family: var(--font-display); line-height: 1; }
+  #prova-social .ps-score strong { font-weight: 400; font-size: clamp(56px, 9vw, 80px); color: var(--lime); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  #prova-social .ps-score span { font-size: clamp(28px, 4vw, 40px); color: var(--on-dark-muted); }
+  #prova-social .ps-dots { display: grid; grid-template-columns: repeat(20, 1fr); gap: 5px; max-width: 420px; margin: 18px auto 0; }
+  #prova-social .ps-dots i { aspect-ratio: 1; border-radius: 50%; background: rgba(244,245,242,.14); transition: background .2s; }
+  #prova-social .ps-dots i.on { background: var(--lime); }
+  #prova-social .ps-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+  #prova-social .ps-ghost { color: var(--on-dark); border-color: rgba(244,245,242,.28); }
+  #prova-social .ps-ghost:hover { background: var(--on-dark); color: var(--ink); }
+  @media (max-width: 480px) { #prova-social .ps-switch button { min-width: 0; } #prova-social .ps-actions .btn { width: 100%; } }
+  @media (max-width: 620px) { #prova-social { padding: 96px 0; } }
+</style>
+
+<section id="prova-social" class="section--dark">
+  <div class="ps-wrap">
+    <p class="ps-eyebrow">Exame de Ordem · 1ª fase</p>
+    <h2 class="ps-title">Pare de contar horas. <span>Conte acertos.</span></h2>
+    <p class="ps-text">A OAB não quer saber quantas horas você estudou. <b>Ela quer saber quantas questões você acerta.</b></p>
+    <div class="ps-switch" role="tablist" aria-label="Comparar horas e acertos">
+      <button type="button" role="tab" id="ps-t-h" aria-controls="ps-p-h" aria-selected="false" data-ps="h">Horas</button>
+      <button type="button" role="tab" id="ps-t-a" aria-controls="ps-p-a" aria-selected="true" data-ps="a">Acertos</button>
+    </div>
+    <div class="ps-panel">
+      <div id="ps-p-h" role="tabpanel" aria-labelledby="ps-t-h" hidden>
+        <p class="ps-clock" aria-hidden="true" data-ps-clock>00:00:00</p>
+        <p class="ps-cap" aria-live="polite" data-ps-cap>Contando horas de estudo…</p>
+      </div>
+      <div id="ps-p-a" role="tabpanel" aria-labelledby="ps-t-a">
+        <p class="ps-score"><strong data-ps-score>40</strong><span>/80</span></p>
+        <div class="ps-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="ps-cap"><b>40 acertos</b> em 80 questões é o que a 1ª fase pede.</p>
+      </div>
+    </div>
+    <div class="ps-actions">
+      <a class="btn btn-primary" href="#oferta" data-checkout="prelancamento-60d">Garantir por R$ 47</a>
+      <a class="btn btn-ghost ps-ghost" href="#diagnostico">Fazer o diagnóstico</a>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var root = document.getElementById('prova-social'); if (!root) return;
+  var tabs = root.querySelectorAll('.ps-switch [role="tab"]');
+  var clock = root.querySelector('[data-ps-clock]'), cap = root.querySelector('#ps-p-h [data-ps-cap]');
+  var dots = root.querySelectorAll('.ps-dots i'), score = root.querySelector('[data-ps-score]');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches, timer = null;
+  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+  function stop() { clearInterval(timer); timer = null; }
+  function runHours() {
+    stop(); var secs = 0, goal = 6 * 3600; cap.classList.remove('is-done'); cap.textContent = 'Contando horas de estudo…';
+    var tick = function () {
+      secs = Math.min(goal, secs + (reduce ? goal : 397));
+      clock.textContent = pad(Math.floor(secs / 3600)) + ':' + pad(Math.floor(secs % 3600 / 60)) + ':' + pad(secs % 60);
+      if (secs >= goal) { stop(); cap.classList.add('is-done'); cap.textContent = '6h estudadas… e aí? A prova não pergunta isso.'; }
+    };
+    tick(); if (secs < goal) timer = setInterval(tick, 40);
+  }
+  function runAcertos() {
+    stop(); var n = 0;
+    dots.forEach(function (d) { d.classList.remove('on'); });
+    var tick = function () {
+      n = reduce ? 40 : n + 1;
+      for (var i = 0; i < n; i++) dots[i].classList.add('on');
+      score.textContent = n;
+      if (n >= 40) stop();
+    };
+    tick(); if (n < 40) timer = setInterval(tick, 30);
+  }
+  function select(t) {
+    tabs.forEach(function (x) {
+      var on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+    });
+    (t.dataset.ps === 'h' ? runHours : runAcertos)();
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { select(t); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { var n = t === tabs[0] ? tabs[1] : tabs[0]; n.focus(); select(n); }
+    });
+  });
+  tabs[0].tabIndex = -1;
+  dots.forEach(function (d, i) { if (i < 40) d.classList.add('on'); });
+})();
+</script>

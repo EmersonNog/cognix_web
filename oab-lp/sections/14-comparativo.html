@@ -1,0 +1,129 @@
+<style>
+  #comparativo { padding: 112px 0; }
+  #comparativo .cp-wrap { max-width: 908px; margin: 0 auto; padding: 0 24px; }
+  #comparativo .cp-head { text-align: center; }
+  #comparativo .cp-title { font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 3.8vw, 50px); line-height: 1.05; letter-spacing: -.03em; color: var(--ink); }
+  #comparativo .cp-sub { margin-top: 18px; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.5; color: var(--muted); }
+  #comparativo .cp-box { margin-top: 48px; border-radius: 24px; background: #fff; border: 1px solid #E3E4E0; overflow-x: auto; }
+  #comparativo .compare { background: transparent; border-radius: 0; table-layout: fixed; min-width: 560px; }
+  #comparativo .compare col.c2 { width: 150px; }
+  #comparativo .compare col.c3 { width: 178px; }
+  #comparativo .compare th, #comparativo .compare td { padding: 18px 0; border-bottom: 1px solid #E3E4E0; vertical-align: middle; }
+  #comparativo .compare th:first-child, #comparativo .compare td:first-child { padding-left: 28px; padding-right: 12px; }
+  #comparativo .compare th:last-child, #comparativo .compare td:last-child { padding-right: 28px; }
+  #comparativo .compare tbody tr:last-child td { border-bottom: 0; }
+  #comparativo .compare thead th { font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  #comparativo .compare thead th.cp-hl { color: var(--ink); }
+  #comparativo .cp-brand { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-display); font-size: 17px; letter-spacing: -.02em; text-transform: lowercase; }
+  #comparativo .cp-brand img { width: 26px; height: 26px; border-radius: 7px; }
+  #comparativo .compare td b { display: block; font-size: 17px; font-weight: 700; line-height: 1.3; color: var(--ink); }
+  #comparativo .compare td small { display: block; margin-top: 3px; font-size: 14px; line-height: 1.35; color: var(--muted); }
+  #comparativo .compare .cp-hl { background: rgba(198,255,0,.16); }
+  #comparativo .cp-yes, #comparativo .cp-no { width: 28px; height: 28px; margin: 0 auto; border-radius: 8px; display: grid; place-items: center; }
+  #comparativo .cp-yes { background: var(--lime); border: 2px solid var(--ink); color: var(--ink); }
+  #comparativo .cp-no { color: #8A8E93; }
+  #comparativo .cp-yes svg { width: 15px; height: 15px; }
+  #comparativo .cp-no svg { width: 20px; height: 20px; }
+  #comparativo .compare tbody tr { transition: background .15s; }
+  #comparativo .compare tbody tr:hover { background: #F6F7F4; }
+  #comparativo .cp-cta { margin-top: 36px; text-align: center; }
+  #comparativo .cp-row { width: 100%; display: flex; align-items: center; gap: 12px; text-align: left; }
+  #comparativo .cp-txt { flex: 1; min-width: 0; }
+  #comparativo .cp-plus { flex: none; position: relative; width: 22px; height: 22px; border-radius: 6px; border: 1.5px solid var(--border-strong); transition: background .15s, border-color .15s; }
+  #comparativo .cp-plus::before, #comparativo .cp-plus::after { content: ''; position: absolute; left: 50%; top: 50%; width: 10px; height: 2px; margin: -1px 0 0 -5px; border-radius: 2px; background: var(--ink); transition: transform .2s; }
+  #comparativo .cp-plus::after { transform: rotate(90deg); }
+  #comparativo .cp-row[aria-expanded="true"] .cp-plus { background: var(--lime); border-color: var(--ink); }
+  #comparativo .cp-row[aria-expanded="true"] .cp-plus::after { transform: rotate(0); }
+  #comparativo .cp-more { display: block; margin-top: 10px; padding: 10px 12px; border-left: 3px solid var(--lime); border-radius: 0 10px 10px 0; background: #F6F7F4; font-size: 14.5px; line-height: 1.45; color: var(--ink); }
+  #comparativo .cp-more[hidden] { display: none; }
+  #comparativo .compare tbody tr { cursor: pointer; }
+  #comparativo .compare thead th { transition: background .2s, color .2s; }
+  #comparativo .compare:has(tbody tr:hover) thead th.cp-hl { background: var(--lime); }
+  #comparativo .compare tbody tr:hover td.cp-hl { background: rgba(198,255,0,.32); }
+  #comparativo .cp-cta { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+  @media (max-width: 480px) { #comparativo .cp-cta .btn { width: 100%; } }
+
+  @media (max-width: 620px) {
+    #comparativo { padding: 80px 0; }
+    #comparativo .compare th:first-child, #comparativo .compare td:first-child { padding-left: 16px; }
+    #comparativo .compare { min-width: 0; }
+    #comparativo .compare col.c2, #comparativo .compare col.c3 { width: 68px; }
+    #comparativo .compare th:last-child, #comparativo .compare td:last-child { padding-right: 8px; }
+    #comparativo .compare thead th { font-size: 10px; letter-spacing: .06em; line-height: 1.25; }
+    #comparativo .cp-brand { font-size: 13px; flex-direction: column; gap: 4px; }
+    #comparativo .compare td b { font-size: 15.5px; }
+  }
+</style>
+
+<section id="comparativo">
+  <div class="cp-wrap">
+    <div class="cp-head">
+      <p class="eyebrow">Questões x aula</p>
+      <h2 class="cp-title">Por que treinar com questões em vez de <span class="hl">só assistir aula</span>?</h2>
+      <p class="cp-sub">Aula ajuda a entender. Na prova, o que conta é marcar a alternativa certa. Toque em uma linha para ver como funciona.</p>
+    </div>
+
+    <div class="cp-box">
+      <table class="compare">
+        <colgroup><col><col class="c2"><col class="c3"></colgroup>
+        <thead>
+          <tr>
+            <th scope="col">Recurso</th>
+            <th scope="col" class="cp-hl"><span class="cp-brand"><img src="assets/cognix/icon.png" alt="">cognix</span></th>
+            <th scope="col">Só videoaula/PDF</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><button type="button" class="cp-row" aria-expanded="false" aria-controls="cp-d1"><span class="cp-txt"><b>Questões reais da FGV</b><small>+2.600 questões de provas de 2010 a 2026</small></span><span class="cp-plus" aria-hidden="true"></span></button><span class="cp-more" id="cp-d1" hidden>No Cognix, você filtra por área e por assunto e treina com as provas de 2010 a 2026.</span></td>
+            <td class="cp-hl"><span class="cp-yes" role="img" aria-label="Sim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td>
+            <td><span class="cp-no" role="img" aria-label="Não"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M17 7 7 17M7 7l10 10"/></svg></span></td>
+          </tr>
+          <tr>
+            <td><button type="button" class="cp-row" aria-expanded="false" aria-controls="cp-d2"><span class="cp-txt"><b>Gabarito na hora</b><small>você sabe na mesma hora se acertou</small></span><span class="cp-plus" aria-hidden="true"></span></button><span class="cp-more" id="cp-d2" hidden>No Cognix, ao terminar você vê o gabarito, o tempo total e o tempo por questão.</span></td>
+            <td class="cp-hl"><span class="cp-yes" role="img" aria-label="Sim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td>
+            <td><span class="cp-no" role="img" aria-label="Não"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M17 7 7 17M7 7l10 10"/></svg></span></td>
+          </tr>
+          <tr>
+            <td><button type="button" class="cp-row" aria-expanded="false" aria-controls="cp-d3"><span class="cp-txt"><b>Dica em cada questão</b><small>uma pista para destravar a questão</small></span><span class="cp-plus" aria-hidden="true"></span></button><span class="cp-more" id="cp-d3" hidden>No Cognix, a dica aparece na própria questão, e o Cog ou a Nix também ajudam por voz.</span></td>
+            <td class="cp-hl"><span class="cp-yes" role="img" aria-label="Sim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td>
+            <td><span class="cp-no" role="img" aria-label="Não"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M17 7 7 17M7 7l10 10"/></svg></span></td>
+          </tr>
+          <tr>
+            <td><button type="button" class="cp-row" aria-expanded="false" aria-controls="cp-d4"><span class="cp-txt"><b>Trilha com checkpoint</b><small>10 questões por bloco; 7 acertos liberam o próximo</small></span><span class="cp-plus" aria-hidden="true"></span></button><span class="cp-more" id="cp-d4" hidden>No Cognix, cada bloco termina em 10 questões; com 7 acertos o próximo bloco é liberado.</span></td>
+            <td class="cp-hl"><span class="cp-yes" role="img" aria-label="Sim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td>
+            <td><span class="cp-no" role="img" aria-label="Não"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M17 7 7 17M7 7l10 10"/></svg></span></td>
+          </tr>
+          <tr>
+            <td><button type="button" class="cp-row" aria-expanded="false" aria-controls="cp-d5"><span class="cp-txt"><b>Desempenho por matéria</b><small>pontos fortes e o que precisa de reforço</small></span><span class="cp-plus" aria-hidden="true"></span></button><span class="cp-more" id="cp-d5" hidden>No Cognix, cada matéria aparece como Bom (70% ou mais) ou Atenção (50 a 69%).</span></td>
+            <td class="cp-hl"><span class="cp-yes" role="img" aria-label="Sim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td>
+            <td><span class="cp-no" role="img" aria-label="Não"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M17 7 7 17M7 7l10 10"/></svg></span></td>
+          </tr>
+          <tr>
+            <td><button type="button" class="cp-row" aria-expanded="false" aria-controls="cp-d6"><span class="cp-txt"><b>Professor por voz</b><small>Cog e Nix explicam temas e revisam seus erros</small></span><span class="cp-plus" aria-hidden="true"></span></button><span class="cp-more" id="cp-d6" hidden>No Cognix, você conversa como numa ligação: explicar um tema, fazer uma pergunta, revisar erros.</span></td>
+            <td class="cp-hl"><span class="cp-yes" role="img" aria-label="Sim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td>
+            <td><span class="cp-no" role="img" aria-label="Não"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M17 7 7 17M7 7l10 10"/></svg></span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cp-cta"><a class="btn btn-primary" href="#oferta" data-checkout="prelancamento-60d">Garantir por R$ 47</a><a class="btn btn-ghost" href="#modelos">Ver as matérias</a></div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var root = document.getElementById('comparativo'); if (!root) return;
+  function toggle(b) {
+    var open = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', String(open));
+    document.getElementById(b.getAttribute('aria-controls')).hidden = !open;
+  }
+  root.querySelectorAll('.compare tbody tr').forEach(function (tr) {
+    var b = tr.querySelector('.cp-row'); if (!b) return;
+    tr.addEventListener('click', function (e) { if (!e.target.closest('.cp-row')) toggle(b); });
+    b.addEventListener('click', function () { toggle(b); });
+  });
+})();
+</script>

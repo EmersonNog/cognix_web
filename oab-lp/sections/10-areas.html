@@ -1,0 +1,178 @@
+<style>
+#areas .pl-h2 { max-width: 560px; }
+#areas .pl-tabs { display: grid; grid-template-columns: minmax(0, 500px) minmax(0, 520px); justify-content: space-between; column-gap: 48px; row-gap: 20px; margin-top: 18px; }
+#areas .pl-lead { margin-top: 0; max-width: 480px; }
+#areas .tabs { justify-content: flex-start; align-self: end; gap: 8px; margin: 0; }
+#areas .tab { height: 44px; padding: 0 18px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border-strong); color: var(--ink); font-size: 15px; font-weight: 700; transition: background .15s, color .15s, transform .15s; }
+#areas .tab:hover { background: var(--surface); color: var(--ink); border-color: var(--ink); transform: translateY(-1px); }
+#areas .tab:active { transform: translateY(1px) scale(.98); }
+#areas .tab.is-active { background: var(--ink); color: var(--on-dark); border-color: var(--ink); box-shadow: inset 0 -3px 0 var(--lime); }
+#areas .tab-panel { grid-column: 1 / -1; grid-template-columns: minmax(0, 500px) minmax(0, 520px); justify-content: space-between; column-gap: 48px; align-items: start; }
+#areas .pl-list { list-style: none; padding-top: 18px; }
+#areas .pl-list li { display: grid; grid-template-columns: 22px 1fr; column-gap: 14px; padding: 20px 0; border-top: 1px solid var(--surface-2); }
+#areas .pl-list li:first-child { padding-top: 0; border-top: 0; }
+#areas .pl-ic { grid-row: 1 / 3; width: 22px; height: 22px; margin-top: 1px; color: var(--ink); }
+#areas .pl-list h3 { font-size: 18px; font-weight: 800; line-height: 1.3; letter-spacing: -.01em; }
+#areas .pl-list p { margin-top: 4px; font-size: 15.5px; line-height: 1.5; color: var(--muted); }
+#areas .pl-demo { position: relative; }
+#areas .pl-glow { position: absolute; left: 50%; top: 50%; width: 130%; height: 120%; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(198,255,0,.5), rgba(198,255,0,.16) 55%, transparent); pointer-events: none; }
+#areas .pl-app { position: relative; padding: 22px; border-radius: 24px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); font-family: var(--font-mock); }
+#areas .pl-top { display: flex; align-items: center; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--surface-2); }
+#areas .pl-top img { width: 28px; height: 28px; border-radius: 8px; }
+#areas .pl-top b { font-size: 17px; font-weight: 800; }
+#areas .pl-top em { margin-left: auto; font-style: normal; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--lime); }
+#areas .pl-q { margin-top: 16px; }
+#areas .pl-q small { display: block; font-size: 13px; font-weight: 700; color: var(--muted); }
+#areas .pl-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 8px; }
+#areas .pl-days button { height: 38px; border-radius: 10px; display: grid; place-items: center; font-size: 13px; font-weight: 800; border: 1px solid var(--border); color: var(--dim); }
+#areas .pl-days button, #areas .pl-seg button { font: inherit; cursor: pointer; transition: transform .15s, background .15s, border-color .15s; }
+#areas .pl-days button:hover, #areas .pl-seg button:hover { border-color: var(--ink); transform: translateY(-1px); }
+#areas .pl-days button:active, #areas .pl-seg button:active { transform: translateY(1px) scale(.96); }
+#areas .pl-per { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+#areas .pl-meta strong.is-bump { animation: pl-bump .3s ease; }
+@keyframes pl-bump { 40% { transform: scale(1.12); } }
+#areas .pl-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px; }
+#areas .pl-days [aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--lime); }
+#areas .pl-seg { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+#areas .pl-seg button { height: 34px; padding: 0 14px; border-radius: 999px; display: inline-flex; align-items: center; font-size: 13px; font-weight: 700; border: 1px solid var(--border); color: var(--muted); }
+#areas .pl-seg [aria-pressed="true"] { background: var(--lime); border: 2px solid var(--ink); color: var(--ink); }
+#areas .pl-meta { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-radius: 14px; background: var(--bg); }
+#areas .pl-meta strong { font-family: var(--font-display); font-weight: 400; font-size: 30px; line-height: 1; letter-spacing: -.03em; }
+#areas .pl-track { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+#areas .pl-track span { padding: 9px 12px; border-radius: 12px; border: 1px dashed var(--border-strong); font-size: 12.5px; font-weight: 700; color: var(--muted); text-align: center; }
+@media (max-width: 960px) {
+  #areas .pl-tabs, #areas .tab-panel { grid-template-columns: 1fr; }
+  #areas .tabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+  #areas .tab { flex: none; }
+  #areas .tab-panel { row-gap: 36px; }
+}
+@media (max-width: 480px) { #areas .pl-app { padding: 16px; } #areas .pl-days button { height: 32px; } }
+</style>
+
+<section class="section" id="areas">
+  <div class="container">
+    <p class="eyebrow">Plano de estudos</p>
+    <h2 class="h2 pl-h2">Um plano para o seu <span class="hl">momento</span>.</h2>
+    <div class="pl-tabs" data-tabs>
+      <p class="lead pl-lead">Você diz quantos dias tem, quanto tempo por dia e qual a meta de questões. O Cognix monta o plano e acompanha sua constância e seu desempenho.</p>
+      <div class="tabs" role="tablist">
+          <button class="tab is-active" type="button" data-tab="primeira" role="tab">Primeira vez</button>
+          <button class="tab" type="button" data-tab="reprovei" role="tab">Já reprovei</button>
+          <button class="tab" type="button" data-tab="trabalho" role="tab">Estudo e trabalho</button>
+          <button class="tab" type="button" data-tab="reta" role="tab">Reta final</button>
+      </div>
+        <div class="tab-panel is-active" data-panel="primeira" role="tabpanel">
+          <ul class="pl-list">
+            <li><svg class="pl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M12 19h4.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H12"/></svg><h3>Comece pela trilha</h3><p>Unidades em ordem, com um checkpoint de 10 questões ao fim de cada bloco.</p></li>
+            <li><svg class="pl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><h3>Conheça o formato</h3><p>80 questões na 1ª fase e 40 acertos para passar. Treine com provas da FGV.</p></li>
+            <li><svg class="pl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg><h3>Ajuste quando quiser</h3><p>Dias, tempo e meta mudam no plano a qualquer momento.</p></li>
+          </ul>
+          <div class="pl-demo">
+            <span class="pl-glow" aria-hidden="true"></span>
+            <!-- Valores do plano são um exemplo ilustrativo de configuração, não uma recomendação oficial. Questões por dia = tempo por dia ÷ 3 min por questão. -->
+            <div class="pl-app" aria-label="Exemplo de plano de estudos: Primeira vez">
+              <div class="pl-top"><img src="assets/cognix/icon.png" alt="" width="28" height="28"><b>Plano de estudos</b><em>Primeira vez</em></div>
+              <div class="pl-q"><small>Quantos dias por semana?</small><div class="pl-days" role="group" aria-label="Dias da semana"><button type="button" aria-pressed="true" aria-label="Segunda">S</button><button type="button" aria-pressed="true" aria-label="Terça">T</button><button type="button" aria-pressed="true" aria-label="Quarta">Q</button><button type="button" aria-pressed="true" aria-label="Quinta">Q</button><button type="button" aria-pressed="true" aria-label="Sexta">S</button><button type="button" aria-pressed="false" aria-label="Sábado">S</button><button type="button" aria-pressed="false" aria-label="Domingo">D</button></div></div>
+              <div class="pl-q"><small>Quanto tempo por dia?</small><div class="pl-seg" role="group"><button type="button" aria-pressed="false" data-q="10">30 min</button><button type="button" aria-pressed="true" data-q="20">1 h</button><button type="button" aria-pressed="false" data-q="30">1 h 30</button><button type="button" aria-pressed="false" data-q="40">2 h</button></div></div>
+              <div class="pl-q"><small>Melhor horário</small><div class="pl-seg" role="group"><button type="button" aria-pressed="false">Manhã</button><button type="button" aria-pressed="false">Tarde</button><button type="button" aria-pressed="true">Noite</button></div></div>
+              <div class="pl-q pl-meta"><div><small>Meta de questões na semana</small><span class="pl-per" data-pl-per></span></div><strong data-pl-meta>0</strong></div>
+              <div class="pl-track"><span>Constância</span><span>Desempenho</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-panel" data-panel="reprovei" role="tabpanel">
+          <ul class="pl-list">
+            <li><svg class="pl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><h3>Comece pelos seus erros</h3><p>Revise os erros com o Cog ou a Nix, por voz.</p></li>
+            <li><svg class="pl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-4M13 17V8M18 17v-7"/></svg><h3>Veja onde está o furo</h3><p>Desempenho por matéria, com as faixas Bom e Atenção.</p></li>
+            <li><svg class="pl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><h3>Provas anteriores</h3><p>Provas da FGV de 2010 a 2026, ano a ano.</p></li>
+          </ul>
+          <div class="pl-demo">
+            <span class="pl-glow" aria-hidden="true"></span>
+            <!-- Valores do plano são um exemplo ilustrativo de configuração, não uma recomendação oficial. Questões por dia = tempo por dia ÷ 3 min por questão. -->
+            <div class="pl-app" aria-label="Exemplo de plano de estudos: Já reprovei">
+              <div class="pl-top"><img src="assets/cognix/icon.png" alt="" width="28" height="28"><b>Plano de estudos</b><em>Já reprovei</em></div>
+              <div class="pl-q"><small>Quantos dias por semana?</small><div class="pl-days" role="group" aria-label="Dias da semana"><button type="button" aria-pressed="true" aria-label="Segunda">S</button><button type="button" aria-pressed="true" aria-label="Terça">T</button><button type="button" aria-pressed="true" aria-label="Quarta">Q</button><button type="button" aria-pressed="true" aria-label="Quinta">Q</button><button type="button" aria-pressed="true" aria-label="Sexta">S</button><button type="button" aria-pressed="true" aria-label="Sábado">S</button><button type="button" aria-pressed="false" aria-label="Domingo">D</button></div></div>
+              <div class="pl-q"><small>Quanto tempo por dia?</small><div class="pl-seg" role="group"><button type="button" aria-pressed="false" data-q="10">30 min</button><button type="button" aria-pressed="false" data-q="20">1 h</button><button type="button" aria-pressed="true" data-q="30">1 h 30</button><button type="button" aria-pressed="false" data-q="40">2 h</button></div></div>
+              <div class="pl-q"><small>Melhor horário</small><div class="pl-seg" role="group"><button type="button" aria-pressed="true">Manhã</button><button type="button" aria-pressed="false">Tarde</button><button type="button" aria-pressed="false">Noite</button></div></div>
+              <div class="pl-q pl-meta"><div><small>Meta de questões na semana</small><span class="pl-per" data-pl-per></span></div><strong data-pl-meta>0</strong></div>
+              <div class="pl-track"><span>Constância</span><span>Desempenho</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-panel" data-panel="trabalho" role="tabpanel">
+          <ul class="pl-list">
+            <li><svg class="pl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4"/></svg><h3>Sessões curtas</h3><p>Pomodoro com foco e pausa, para encaixar no seu dia.</p></li>
+            <li><svg class="pl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><h3>No celular</h3><p>App para iPhone e Android, para estudar onde estiver.</p></li>
+            <li><svg class="pl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg><h3>Constância conta</h3><p>O plano acompanha sua constância e seu desempenho na semana.</p></li>
+          </ul>
+          <div class="pl-demo">
+            <span class="pl-glow" aria-hidden="true"></span>
+            <!-- Valores do plano são um exemplo ilustrativo de configuração, não uma recomendação oficial. Questões por dia = tempo por dia ÷ 3 min por questão. -->
+            <div class="pl-app" aria-label="Exemplo de plano de estudos: Estudo e trabalho">
+              <div class="pl-top"><img src="assets/cognix/icon.png" alt="" width="28" height="28"><b>Plano de estudos</b><em>Estudo e trabalho</em></div>
+              <div class="pl-q"><small>Quantos dias por semana?</small><div class="pl-days" role="group" aria-label="Dias da semana"><button type="button" aria-pressed="true" aria-label="Segunda">S</button><button type="button" aria-pressed="true" aria-label="Terça">T</button><button type="button" aria-pressed="true" aria-label="Quarta">Q</button><button type="button" aria-pressed="true" aria-label="Quinta">Q</button><button type="button" aria-pressed="false" aria-label="Sexta">S</button><button type="button" aria-pressed="false" aria-label="Sábado">S</button><button type="button" aria-pressed="false" aria-label="Domingo">D</button></div></div>
+              <div class="pl-q"><small>Quanto tempo por dia?</small><div class="pl-seg" role="group"><button type="button" aria-pressed="true" data-q="10">30 min</button><button type="button" aria-pressed="false" data-q="20">1 h</button><button type="button" aria-pressed="false" data-q="30">1 h 30</button><button type="button" aria-pressed="false" data-q="40">2 h</button></div></div>
+              <div class="pl-q"><small>Melhor horário</small><div class="pl-seg" role="group"><button type="button" aria-pressed="false">Manhã</button><button type="button" aria-pressed="false">Tarde</button><button type="button" aria-pressed="true">Noite</button></div></div>
+              <div class="pl-q pl-meta"><div><small>Meta de questões na semana</small><span class="pl-per" data-pl-per></span></div><strong data-pl-meta>0</strong></div>
+              <div class="pl-track"><span>Constância</span><span>Desempenho</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-panel" data-panel="reta" role="tabpanel">
+          <ul class="pl-list">
+            <li><svg class="pl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><h3>Questões, muitas questões</h3><p>Por área e por assunto, com gabarito na hora.</p></li>
+            <li><svg class="pl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6M5.6 5.6l4.3 4.3M14.1 14.1l4.3 4.3M18.4 5.6l-4.3 4.3M9.9 14.1l-4.3 4.3"/></svg><h3>Mapa mental de revisão</h3><p>Pontos de revisão e padrões de questão por matéria.</p></li>
+            <li><svg class="pl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="14" rx="2"/><path d="M6 2h12a2 2 0 0 1 2 2v12"/></svg><h3>Flashcards</h3><p>Revise no seu ritmo nos dias antes da prova.</p></li>
+          </ul>
+          <div class="pl-demo">
+            <span class="pl-glow" aria-hidden="true"></span>
+            <!-- Valores do plano são um exemplo ilustrativo de configuração, não uma recomendação oficial. Questões por dia = tempo por dia ÷ 3 min por questão. -->
+            <div class="pl-app" aria-label="Exemplo de plano de estudos: Reta final">
+              <div class="pl-top"><img src="assets/cognix/icon.png" alt="" width="28" height="28"><b>Plano de estudos</b><em>Reta final</em></div>
+              <div class="pl-q"><small>Quantos dias por semana?</small><div class="pl-days" role="group" aria-label="Dias da semana"><button type="button" aria-pressed="true" aria-label="Segunda">S</button><button type="button" aria-pressed="true" aria-label="Terça">T</button><button type="button" aria-pressed="true" aria-label="Quarta">Q</button><button type="button" aria-pressed="true" aria-label="Quinta">Q</button><button type="button" aria-pressed="true" aria-label="Sexta">S</button><button type="button" aria-pressed="true" aria-label="Sábado">S</button><button type="button" aria-pressed="true" aria-label="Domingo">D</button></div></div>
+              <div class="pl-q"><small>Quanto tempo por dia?</small><div class="pl-seg" role="group"><button type="button" aria-pressed="false" data-q="10">30 min</button><button type="button" aria-pressed="false" data-q="20">1 h</button><button type="button" aria-pressed="false" data-q="30">1 h 30</button><button type="button" aria-pressed="true" data-q="40">2 h</button></div></div>
+              <div class="pl-q"><small>Melhor horário</small><div class="pl-seg" role="group"><button type="button" aria-pressed="false">Manhã</button><button type="button" aria-pressed="true">Tarde</button><button type="button" aria-pressed="false">Noite</button></div></div>
+              <div class="pl-q pl-meta"><div><small>Meta de questões na semana</small><span class="pl-per" data-pl-per></span></div><strong data-pl-meta>0</strong></div>
+              <div class="pl-track"><span>Constância</span><span>Desempenho</span></div>
+            </div>
+          </div>
+        </div>
+    </div>
+    <div class="pl-cta">
+      <a class="btn btn-primary" href="#oferta" data-checkout="prelancamento-60d">Garantir por R$ 47</a>
+      <a class="btn btn-ghost" href="#diagnostico">Fazer o diagnóstico</a>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    var sec = document.getElementById('areas'); if (!sec) return;
+    sec.querySelectorAll('.pl-app').forEach(function (app) {
+      var days = app.querySelector('.pl-days'), segs = app.querySelectorAll('.pl-seg');
+      var meta = app.querySelector('[data-pl-meta]'), per = app.querySelector('[data-pl-per]');
+      function calc() {
+        var n = days.querySelectorAll('[aria-pressed="true"]').length;
+        var t = segs[0].querySelector('[aria-pressed="true"]');
+        var q = t ? +t.getAttribute('data-q') : 0;
+        meta.textContent = n * q;
+        per.textContent = n + (n === 1 ? ' dia' : ' dias') + ' × ' + q + ' questões';
+        meta.classList.remove('is-bump'); void meta.offsetWidth; meta.classList.add('is-bump');
+      }
+      days.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) return;
+        b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+        calc();
+      });
+      segs.forEach(function (g) {
+        g.addEventListener('click', function (e) {
+          var b = e.target.closest('button'); if (!b) return;
+          g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+          calc();
+        });
+      });
+      calc();
+      meta.classList.remove('is-bump');
+    });
+  })();
+  </script>
+</section>

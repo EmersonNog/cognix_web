@@ -1,0 +1,224 @@
+<style>
+#funcionalidades .tc-wrap { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 660px); justify-content: space-between; align-items: center; gap: 56px; }
+#funcionalidades .tc-list { list-style: none; display: grid; gap: 18px; margin-top: 32px; }
+#funcionalidades .tc-list li { display: flex; align-items: flex-start; gap: 14px; font-size: 17px; font-weight: 700; line-height: 1.35; }
+#funcionalidades .tc-list .hl { font-family: var(--font-display); font-weight: 400; }
+#funcionalidades .tc-ck { flex: none; width: 28px; height: 28px; margin-top: -2px; border-radius: 7px; background: var(--lime); border: 2px solid var(--ink); display: grid; place-items: center; color: var(--ink); }
+#funcionalidades .tc-ck svg { width: 16px; height: 16px; }
+#funcionalidades .tc-cta { margin-top: 36px; }
+
+/* Bento */
+#funcionalidades .tc-bento { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+#funcionalidades .tc-card { position: relative; overflow: hidden; min-height: 300px; padding: 22px; border-radius: 22px; background: var(--surface); border: 1px solid var(--border); display: flex; flex-direction: column; }
+#funcionalidades .tc-card h3 { font-family: var(--font-display); font-weight: 400; font-size: 20px; line-height: 1.15; letter-spacing: -.02em; }
+#funcionalidades .tc-card p { margin-top: 6px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+#funcionalidades .tc-card--dark { background: var(--ink); border-color: var(--ink); color: var(--on-dark); }
+#funcionalidades .tc-card--dark p { color: var(--on-dark-muted); }
+
+/* A — número */
+#funcionalidades .tc-num { margin: auto 0; text-align: center; padding: 10px 0; }
+#funcionalidades .tc-pill { display: inline-block; padding: 5px 14px 4px; border-radius: 999px; background: var(--ink); color: #fff; font-family: var(--font-display); font-size: 13px; letter-spacing: .14em; }
+#funcionalidades .tc-big { display: inline-block; margin-top: 8px; padding: 2px 14px; border-radius: 14px; background: var(--lime); font-family: var(--font-display); font-size: clamp(54px, 6vw, 72px); line-height: 1.02; letter-spacing: -.04em; box-shadow: 0 10px 40px -10px rgba(166,214,0,.9); }
+#funcionalidades .tc-num p { margin-top: 10px; font-size: 16px; font-weight: 600; color: var(--muted); }
+
+/* B — capas */
+#funcionalidades .tc-covers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: auto; padding-top: 16px; }
+#funcionalidades .tc-cover { position: relative; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: var(--ink); }
+#funcionalidades .tc-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+#funcionalidades .tc-cover:hover img { transform: scale(1.03); }
+#funcionalidades .tc-cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,.72)); }
+#funcionalidades .tc-cover span { position: absolute; left: 6px; right: 4px; bottom: 5px; z-index: 1; font-family: var(--font-serif); font-weight: 700; font-size: 8.5px; line-height: 1.1; letter-spacing: .04em; text-transform: uppercase; color: #fff; }
+
+/* C — trilha */
+#funcionalidades .tc-trail { list-style: none; position: relative; display: grid; gap: 9px; margin-top: auto; padding-top: 16px; }
+#funcionalidades .tc-trail li { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; color: var(--on-dark-muted); }
+#funcionalidades .tc-dot { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; border: 2px solid #3a3d40; color: var(--ink); }
+#funcionalidades .tc-dot svg { width: 13px; height: 13px; }
+#funcionalidades .is-done .tc-dot { background: var(--lime); border-color: var(--lime); }
+#funcionalidades .is-check { color: var(--on-dark) !important; }
+#funcionalidades .is-check .tc-dot { border-color: var(--lime); color: var(--lime); }
+#funcionalidades .is-lock .tc-dot { color: #6b6f73; }
+#funcionalidades .tc-toast { margin-top: 14px; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: var(--lime); color: var(--ink); font-size: 13px; font-weight: 700; line-height: 1.3; }
+#funcionalidades .tc-toast svg { flex: none; width: 18px; height: 18px; }
+
+/* D — questão */
+#funcionalidades .tc-q { margin-top: auto; padding-top: 14px; display: grid; gap: 7px; }
+#funcionalidades .tc-qh { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--muted); }
+#funcionalidades .tc-line { height: 7px; border-radius: 4px; background: var(--surface-2); }
+#funcionalidades .tc-opt { display: flex; align-items: center; gap: 9px; height: 32px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--border); }
+#funcionalidades .tc-opt b { flex: none; width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center; font-size: 11px; font-weight: 800; background: var(--bg); }
+#funcionalidades .tc-opt i { flex: 1; height: 6px; border-radius: 3px; background: var(--surface-2); }
+#funcionalidades .tc-opt.is-ok { border: 2px solid var(--ink); background: rgba(198,255,0,.35); }
+#funcionalidades .tc-opt.is-ok b { background: var(--lime); }
+#funcionalidades .tc-opt.is-ok i { background: rgba(27,29,31,.25); }
+#funcionalidades .tc-opt.is-ok svg { width: 16px; height: 16px; }
+#funcionalidades .tc-tip { justify-self: start; display: inline-flex; align-items: center; gap: 6px; margin-top: 3px; padding: 5px 11px; border-radius: 999px; background: var(--ink); color: var(--lime); font-size: 12px; font-weight: 700; }
+#funcionalidades .tc-tip svg { width: 14px; height: 14px; }
+
+/* E ainda */
+#funcionalidades .tc-more-t { margin-top: 80px; font-family: var(--font-display); font-weight: 400; font-size: 26px; letter-spacing: -.02em; }
+#funcionalidades .tc-more { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; }
+#funcionalidades .tc-more li { display: flex; gap: 12px; padding: 18px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); }
+#funcionalidades .tc-more .tc-ck { width: 24px; height: 24px; margin-top: 0; border-radius: 6px; }
+#funcionalidades .tc-more .tc-ck svg { width: 13px; height: 13px; }
+#funcionalidades .tc-more b { display: block; font-size: 15px; font-weight: 800; line-height: 1.35; }
+#funcionalidades .tc-more span { display: block; margin-top: 3px; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+
+#funcionalidades .tc-flip { padding: 0; border: 0; background: none; perspective: 1400px; overflow: visible; cursor: pointer; }
+#funcionalidades .tc-inner { position: relative; display: grid; flex: 1; transition: transform .5s cubic-bezier(.2,.7,.2,1); transform-style: preserve-3d; }
+#funcionalidades .tc-flip.is-flipped .tc-inner { transform: rotateY(180deg); }
+#funcionalidades .tc-flip:hover .tc-inner { box-shadow: 0 14px 30px -18px rgba(27,29,31,.35); border-radius: 22px; }
+#funcionalidades .tc-face { grid-area: 1 / 1; display: flex; flex-direction: column; min-height: 300px; padding: 22px; border-radius: 22px; background: var(--surface); border: 1px solid var(--border); overflow: hidden; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+#funcionalidades .tc-face--dark { background: var(--ink); border-color: var(--ink); color: var(--on-dark); }
+#funcionalidades .tc-face--dark p { color: var(--on-dark-muted); }
+#funcionalidades .tc-back { transform: rotateY(180deg); background: var(--lime); border: 2px solid var(--ink); justify-content: center; }
+#funcionalidades .tc-back-eb { font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+#funcionalidades .tc-back h3 { margin-top: 6px; font-size: 26px; }
+#funcionalidades .tc-back p { margin-top: 10px; font-size: 16px; font-weight: 600; line-height: 1.45; color: var(--ink); }
+#funcionalidades .tc-back-act { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 22px; }
+#funcionalidades .tc-back .btn-primary { background: var(--ink); color: var(--lime); box-shadow: none; padding: 13px 22px; font-size: 15px; }
+#funcionalidades .tc-turn { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; padding: 7px 12px; border-radius: 999px; border: 1px solid currentColor; font-size: 12.5px; font-weight: 800; opacity: .75; transition: opacity .15s, transform .15s; }
+#funcionalidades .tc-turn svg { width: 13px; height: 13px; }
+#funcionalidades .tc-turn:hover { opacity: 1; transform: translateY(-1px); }
+#funcionalidades .tc-turn:active { transform: translateY(1px) scale(.97); }
+#funcionalidades .tc-back .tc-turn { margin-top: 0; opacity: 1; }
+#funcionalidades .tc-more li { display: block; padding: 0; border: 0; background: none; }
+#funcionalidades .tc-mi { width: 100%; height: 100%; display: flex; gap: 12px; padding: 18px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); text-align: left; color: inherit; transition: transform .18s, border-color .18s, box-shadow .18s; }
+#funcionalidades .tc-mi:hover { transform: translateY(-2px); border-color: var(--border-strong); box-shadow: 0 12px 26px -18px rgba(27,29,31,.4); }
+#funcionalidades .tc-mi:active { transform: translateY(0) scale(.99); }
+#funcionalidades .tc-mi > div { flex: 1; }
+#funcionalidades .tc-mi .tc-x { display: block; overflow: hidden; color: var(--ink); font-weight: 600; max-height: 0; transition: max-height .25s ease, margin-top .25s ease; }
+#funcionalidades .tc-mi[aria-expanded="true"] { border-color: var(--ink); }
+#funcionalidades .tc-mi[aria-expanded="true"] .tc-x { max-height: 80px; margin-top: 8px; }
+#funcionalidades .tc-plus { flex: none; width: 18px; height: 18px; margin-top: 2px; color: var(--muted); transition: transform .25s; }
+#funcionalidades .tc-mi[aria-expanded="true"] .tc-plus { transform: rotate(45deg); color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { #funcionalidades .tc-inner { transition: none; } }
+@media (max-width: 1100px) { #funcionalidades .tc-more { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 960px) { #funcionalidades .tc-wrap { grid-template-columns: 1fr; } }
+@media (max-width: 620px) {
+  #funcionalidades .tc-bento, #funcionalidades .tc-more { grid-template-columns: 1fr; }
+  #funcionalidades .tc-card { min-height: 0; }
+  #funcionalidades .tc-more-t { margin-top: 56px; }
+}
+</style>
+
+<section class="section" id="funcionalidades">
+  <div class="container">
+    <div class="tc-wrap">
+      <div>
+        <p class="eyebrow">Exame de Ordem · 1ª fase</p>
+        <h2 class="h2">Tudo o que cai na <span class="hl">OAB</span>.</h2>
+        <ul class="tc-list">
+          <li><button type="button" class="tc-mi" aria-expanded="false"><span class="tc-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><span class="hl">+2.600</span> questões reais da OAB</span></li>
+          <li><span class="tc-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><span class="hl">17</span> matérias do Exame de Ordem</span></li>
+          <li><span class="tc-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><span class="hl">102</span> temas, de Ética a Processo Penal</span></li>
+          <li><span class="tc-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><span class="hl">75</span> unidades na trilha própria</span></li>
+          <li><span class="tc-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Gabarito na hora e dica em cada questão</span></li>
+          <li><span class="tc-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Plano de estudos do seu jeito</span></li>
+        </ul>
+        <a class="btn btn-primary tc-cta" href="#oferta" data-checkout="prelancamento-60d">Garantir por R$ 47</a>
+      </div>
+
+      <div class="tc-bento">
+        <article class="tc-card tc-flip" data-flip>
+          <div class="tc-inner">
+            <div class="tc-face tc-front">
+          <h3>Questões reais</h3>
+          <p>Por área e por assunto.</p>
+          <div class="tc-num"><span class="tc-pill">MAIS DE</span><br><span class="tc-big">2.600</span><p>questões reais da OAB</p></div>
+        <button type="button" class="tc-turn" data-flip-btn aria-label="Virar cartão">Saiba mais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button></div>
+            <div class="tc-face tc-back" aria-hidden="true"><span class="tc-back-eb">Cognix</span><h3>Questões reais</h3><p>Questões das provas da FGV, separadas por área e por assunto, com gabarito na hora.</p><div class="tc-back-act"><a class="btn btn-primary" href="#oferta" data-checkout="prelancamento-60d" tabindex="-1">Quero isso</a><button type="button" class="tc-turn" data-flip-btn tabindex="-1">Voltar</button></div></div>
+          </div>
+        </article>
+
+        <article class="tc-card tc-flip" data-flip>
+          <div class="tc-inner">
+            <div class="tc-face tc-front">
+          <h3>17 matérias</h3>
+          <p>Cada uma com sua capa, como no app.</p>
+          <div class="tc-covers">
+            <span class="tc-cover"><img src="assets/cognix/covers/direito_civil.jpg" alt="" loading="lazy"><span>Direito Civil</span></span>
+            <span class="tc-cover"><img src="assets/cognix/covers/direito_constitucional.jpg" alt="" loading="lazy"><span>Direito Constitucional</span></span>
+            <span class="tc-cover"><img src="assets/cognix/covers/direito_penal.jpg" alt="" loading="lazy"><span>Direito Penal</span></span>
+            <span class="tc-cover"><img src="assets/cognix/covers/etica_profissional.jpg" alt="" loading="lazy"><span>Ética</span></span>
+            <span class="tc-cover"><img src="assets/cognix/covers/direito_administrativo.jpg" alt="" loading="lazy"><span>Direito Administrativo</span></span>
+            <span class="tc-cover"><img src="assets/cognix/covers/direito_tributario.jpg" alt="" loading="lazy"><span>Direito Tributário</span></span>
+          </div>
+        <button type="button" class="tc-turn" data-flip-btn aria-label="Virar cartão">Saiba mais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button></div>
+            <div class="tc-face tc-back" aria-hidden="true"><span class="tc-back-eb">Cognix</span><h3>17 matérias</h3><p>Ética, Constitucional, Civil, Penal, os processos e as demais: as 17 matérias que a 1ª fase cobra.</p><div class="tc-back-act"><a class="btn btn-primary" href="#oferta" data-checkout="prelancamento-60d" tabindex="-1">Quero isso</a><button type="button" class="tc-turn" data-flip-btn tabindex="-1">Voltar</button></div></div>
+          </div>
+        </article>
+
+        <article class="tc-card tc-flip" data-flip>
+          <div class="tc-inner">
+            <div class="tc-face tc-front tc-face--dark">
+          <h3>75 unidades na trilha</h3>
+          <p>Cada bloco termina em um checkpoint de 10 questões.</p>
+          <ul class="tc-trail" aria-hidden="true">
+            <li class="is-done"><span class="tc-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Unidade concluída</li>
+            <li class="is-done"><span class="tc-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Unidade concluída</li>
+            <li class="is-check"><span class="tc-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4l8 3 8-3v11l-8 3-8-3"/></svg></span>Checkpoint · 10 questões</li>
+            <li class="is-lock"><span class="tc-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>Próximo bloco</li>
+          </ul>
+          <div class="tc-toast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Passou! O próximo bloco da trilha foi liberado.</div>
+        <button type="button" class="tc-turn" data-flip-btn aria-label="Virar cartão">Saiba mais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button></div>
+            <div class="tc-face tc-back" aria-hidden="true"><span class="tc-back-eb">Cognix</span><h3>Trilha com checkpoint</h3><p>Acertou 7 ou mais das 10 questões do checkpoint? O próximo bloco é liberado. Senão, revise e tente de novo.</p><div class="tc-back-act"><a class="btn btn-primary" href="#oferta" data-checkout="prelancamento-60d" tabindex="-1">Quero isso</a><button type="button" class="tc-turn" data-flip-btn tabindex="-1">Voltar</button></div></div>
+          </div>
+        </article>
+
+        <article class="tc-card tc-flip" data-flip>
+          <div class="tc-inner">
+            <div class="tc-face tc-front">
+          <h3>Gabarito na hora</h3>
+          <p>E uma dica em cada questão.</p>
+          <div class="tc-q" aria-hidden="true">
+            <div class="tc-qh"><span>Ética profissional</span><span>Questão 3 de 10</span></div>
+            <span class="tc-line"></span><span class="tc-line" style="width:72%"></span>
+            <div class="tc-opt"><b>A</b><i></i></div>
+            <div class="tc-opt is-ok"><b>B</b><i></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+            <div class="tc-opt"><b>C</b><i></i></div>
+            <span class="tc-tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Ver dica</span>
+          </div>
+        <button type="button" class="tc-turn" data-flip-btn aria-label="Virar cartão">Saiba mais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button></div>
+            <div class="tc-face tc-back" aria-hidden="true"><span class="tc-back-eb">Cognix</span><h3>Dica em cada questão</h3><p>Travou? Peça a dica. Errou? Revise com os professores Cog e Nix, por voz.</p><div class="tc-back-act"><a class="btn btn-primary" href="#oferta" data-checkout="prelancamento-60d" tabindex="-1">Quero isso</a><button type="button" class="tc-turn" data-flip-btn tabindex="-1">Voltar</button></div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <h3 class="tc-more-t">E ainda:</h3>
+    <ul class="tc-more">
+      <li><span class="tc-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Flashcards</b><span>Revise no seu ritmo. Crie os seus e toque para virar.</span><span class="tc-x">Crie seus próprios cards por matéria e revise quando quiser.</span></div><svg class="tc-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></li>
+      <li><button type="button" class="tc-mi" aria-expanded="false"><span class="tc-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Multiplayer</b><span>Ao vivo com amigos, com PIN da sala e ranking.</span><span class="tc-x">Crie uma sala, passe o PIN e dispute questões em tempo real.</span></div><svg class="tc-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></li>
+      <li><button type="button" class="tc-mi" aria-expanded="false"><span class="tc-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Pomodoro</b><span>Foco e pausa, com sons de fundo.</span><span class="tc-x">Ciclos de foco e pausa, com sons de fundo para ajudar na concentração.</span></div><svg class="tc-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></li>
+      <li><button type="button" class="tc-mi" aria-expanded="false"><span class="tc-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Mapa mental</b><span>Conceitos centrais, aplicações, padrões de questão e pontos de revisão.</span><span class="tc-x">Um mapa por matéria para revisar antes de partir para as questões.</span></div><svg class="tc-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></li>
+      <li><button type="button" class="tc-mi" aria-expanded="false"><span class="tc-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Chat com IA</b><span>Pergunte ao Cognix: explicar matéria, resolver questão, tirar dúvida.</span><span class="tc-x">Também revisa a matéria com você antes da prova.</span></div><svg class="tc-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></li>
+      <li><button type="button" class="tc-mi" aria-expanded="false"><span class="tc-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Ofensiva diária</b><span>Sua sequência de dias de estudo, logo na tela inicial.</span><span class="tc-x">Cada dia de estudo soma na sua sequência.</span></div><svg class="tc-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></li>
+      <li><button type="button" class="tc-mi" aria-expanded="false"><span class="tc-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Tema claro e escuro</b><span>Estude de dia ou à noite no visual que preferir.</span><span class="tc-x">Troque quando quiser, nas configurações do app.</span></div><svg class="tc-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></li>
+      <li><button type="button" class="tc-mi" aria-expanded="false"><span class="tc-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>iOS e Android</b><span>No iPhone ou no Android, onde você estiver.</span><span class="tc-x">Feito para o celular, nas duas plataformas.</span></div><svg class="tc-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></li>
+    </ul>
+  </div>
+  <script>
+  (function () {
+    var sec = document.getElementById('funcionalidades'); if (!sec) return;
+    sec.querySelectorAll('[data-flip]').forEach(function (card) {
+      var front = card.querySelector('.tc-front'), back = card.querySelector('.tc-back');
+      function set(on) {
+        card.classList.toggle('is-flipped', on);
+        front.setAttribute('aria-hidden', on ? 'true' : 'false');
+        back.setAttribute('aria-hidden', on ? 'false' : 'true');
+        front.querySelectorAll('a,button').forEach(function (x) { x.tabIndex = on ? -1 : 0; });
+        back.querySelectorAll('a,button').forEach(function (x) { x.tabIndex = on ? 0 : -1; });
+        var f = (on ? back : front).querySelector('[data-flip-btn]'); if (f && card.contains(document.activeElement)) f.focus({ preventScroll: true });
+      }
+      card.addEventListener('click', function (e) {
+        if (e.target.closest('a')) return;
+        set(!card.classList.contains('is-flipped'));
+      });
+    });
+    sec.querySelectorAll('.tc-mi').forEach(function (b) {
+      b.addEventListener('click', function () { b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') === 'true' ? 'false' : 'true'); });
+    });
+  })();
+  </script>
+</section>

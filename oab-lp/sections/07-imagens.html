@@ -1,0 +1,173 @@
+<style>
+#imagens .dp-wrap { display: grid; grid-template-columns: minmax(0, 470px) minmax(0, 580px); justify-content: space-between; align-items: center; gap: 56px; }
+#imagens .h2 { max-width: 470px; }
+#imagens .dp-err { position: relative; color: var(--danger); }
+#imagens .dp-err::after { content: ''; position: absolute; left: 0; right: 0; bottom: .08em; height: .07em; background: var(--danger); border-radius: 2px; }
+#imagens .lead { max-width: 450px; }
+#imagens .dp-list { list-style: none; display: grid; gap: 14px; margin-top: 28px; }
+#imagens .dp-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 17px; font-weight: 600; line-height: 1.4; }
+#imagens .dp-ck { flex: none; width: 26px; height: 26px; border-radius: 7px; background: var(--lime); border: 2px solid var(--ink); display: grid; place-items: center; color: var(--ink); }
+#imagens .dp-ck svg { width: 15px; height: 15px; }
+#imagens .dp-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+#imagens .dp-chip { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 15px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); font-size: 14px; font-weight: 600; color: var(--ink); transition: transform .15s, border-color .15s; }
+#imagens .dp-chip:hover { transform: translateY(-1px); border-color: var(--border-strong); }
+#imagens .dp-chip:active { transform: translateY(1px) scale(.98); }
+#imagens .dp-chip svg { width: 16px; height: 16px; }
+
+/* Cartão do app */
+#imagens .dp-stage { position: relative; }
+#imagens .dp-glow { position: absolute; left: 50%; top: 50%; width: 120%; height: 110%; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(198,255,0,.55), rgba(198,255,0,.18) 55%, transparent); pointer-events: none; }
+#imagens .dp-card { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 24px; box-shadow: var(--shadow); font-family: var(--font-mock); }
+#imagens .dp-top { display: flex; align-items: center; gap: 10px; }
+#imagens .dp-top img { width: 28px; height: 28px; border-radius: 8px; }
+#imagens .dp-top b { font-size: 18px; font-weight: 800; letter-spacing: -.01em; }
+#imagens .dp-top span { margin-left: auto; font-size: 12px; font-weight: 600; color: var(--muted); }
+#imagens .dp-stats { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 10px; margin-top: 18px; }
+#imagens .dp-stat { border: 1px solid var(--border); border-radius: 16px; padding: 14px; background: var(--bg-2); }
+#imagens .dp-stat small { display: block; font-size: 12px; font-weight: 600; line-height: 1.3; color: var(--muted); }
+#imagens .dp-stat strong { display: block; margin-top: 6px; font-family: var(--font-display); font-weight: 400; font-size: 28px; line-height: 1; letter-spacing: -.03em; }
+#imagens .dp-ring-w { display: flex; align-items: center; gap: 12px; }
+#imagens .dp-ring { --p: 64; flex: none; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--ink) calc(var(--p) * 1%), var(--surface-2) 0); }
+#imagens .dp-ring::before { content: ''; width: 44px; height: 44px; border-radius: 50%; background: var(--lime); grid-area: 1 / 1; }
+#imagens .dp-ring b { grid-area: 1 / 1; position: relative; font-size: 13px; font-weight: 800; }
+#imagens .dp-sec { display: flex; align-items: center; justify-content: space-between; margin-top: 20px; font-size: 14px; font-weight: 800; }
+#imagens .dp-sec em { font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; }
+#imagens .dp-sec .is-bom { background: var(--lime); color: var(--ink); }
+#imagens .dp-sec .is-at { background: var(--ink); color: var(--on-dark); }
+#imagens .dp-rows { display: grid; gap: 10px; margin-top: 10px; }
+#imagens .dp-row { display: grid; grid-template-columns: 40px 1fr 44px; align-items: center; gap: 12px; }
+#imagens .dp-thumb { width: 40px; height: 40px; border-radius: 10px; overflow: hidden; }
+#imagens .dp-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+#imagens .dp-row:hover .dp-thumb img { transform: scale(1.03); }
+#imagens .dp-row b { display: block; font-size: 13.5px; font-weight: 700; line-height: 1.3; }
+#imagens .dp-bar { margin-top: 6px; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+#imagens .dp-bar i { display: block; height: 100%; border-radius: inherit; }
+#imagens .dp-bar .is-bom { background: var(--lime); box-shadow: inset 0 0 0 1px rgba(27,29,31,.25); }
+#imagens .dp-bar .is-at { background: var(--ink); }
+#imagens .dp-row > span { text-align: right; font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
+#imagens .dp-legend { display: flex; gap: 16px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 12px; font-weight: 600; color: var(--muted); }
+#imagens .dp-legend span { display: inline-flex; align-items: center; gap: 6px; }
+#imagens .dp-legend i { width: 10px; height: 10px; border-radius: 3px; }
+
+#imagens .dp-chip[aria-pressed="true"] { background: var(--ink); color: var(--lime); border-color: var(--ink); }
+#imagens .dp-mini { margin-top: 12px; max-width: 450px; padding: 16px 18px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); min-height: 118px; }
+#imagens .dp-view { display: none; }
+#imagens .dp-view.is-on { display: block; animation: dp-in .25s ease both; }
+#imagens .dp-view small { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+#imagens .dp-view strong { display: block; margin-top: 4px; font-family: var(--font-display); font-weight: 400; font-size: 34px; line-height: 1.05; letter-spacing: -.03em; }
+#imagens .dp-view p { margin-top: 6px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+#imagens .dp-spark { display: flex; align-items: flex-end; gap: 5px; height: 46px; margin-top: 8px; }
+#imagens .dp-spark i { flex: 1; border-radius: 4px 4px 2px 2px; background: var(--ink); }
+#imagens .dp-spark i:nth-child(4), #imagens .dp-spark i:nth-child(7) { background: var(--lime); box-shadow: inset 0 0 0 1.5px var(--ink); }
+#imagens .dp-gab { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; margin-top: 10px; }
+#imagens .dp-gab span { position: relative; aspect-ratio: 1; border-radius: 8px; display: grid; place-items: center; }
+#imagens .dp-gab small { position: absolute; top: 2px; left: 4px; font-size: 8px; letter-spacing: 0; color: inherit; opacity: .7; }
+#imagens .dp-gab svg { width: 14px; height: 14px; }
+#imagens .dp-gab .is-ok { background: var(--lime); border: 1.5px solid var(--ink); color: var(--ink); }
+#imagens .dp-gab .is-x { background: var(--ink); color: var(--on-dark); }
+#imagens .dp-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+#imagens button.dp-row { width: 100%; padding: 6px; margin: -6px; width: calc(100% + 12px); border-radius: 14px; border: 2px solid transparent; background: none; text-align: left; color: inherit; font: inherit; transition: background .15s, border-color .15s; }
+#imagens button.dp-row:hover { background: var(--bg-2); }
+#imagens button.dp-row[aria-pressed="true"] { border-color: var(--ink); background: var(--bg-2); }
+#imagens .dp-rows { gap: 12px; }
+#imagens .dp-detail { display: flex; align-items: center; gap: 12px; margin-top: 18px; padding: 12px 12px 12px 16px; border-radius: 16px; background: var(--ink); color: var(--on-dark); }
+#imagens .dp-detail p { flex: 1; font-size: 13.5px; line-height: 1.4; }
+#imagens .dp-detail b { display: block; font-size: 14px; color: var(--lime); }
+#imagens .dp-detail.is-pop { animation: dp-in .25s ease both; }
+#imagens .dp-detail-btn { flex: none; padding: 10px 14px; border-radius: 999px; background: var(--lime); color: var(--ink); font-size: 13px; font-weight: 800; transition: transform .15s; }
+#imagens .dp-detail-btn:hover { transform: translateY(-1px); }
+#imagens .dp-detail-btn:active { transform: translateY(1px) scale(.97); }
+@keyframes dp-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (max-width: 960px) { #imagens .dp-wrap { grid-template-columns: 1fr; } }
+@media (max-width: 520px) {
+  #imagens .dp-card { padding: 18px; }
+  #imagens .dp-stats { grid-template-columns: 1fr 1fr; }
+  #imagens .dp-stats .dp-stat:first-child { grid-column: 1 / -1; }
+}
+</style>
+
+<section class="section" id="imagens">
+  <div class="container dp-wrap">
+    <div>
+      <p class="eyebrow">Desempenho por matéria</p>
+      <h2 class="h2">E se você estiver <span class="dp-err">errando</span> sem perceber?</h2>
+      <p class="lead">O Cognix mostra seu aproveitamento em cada matéria e separa o que já está bom do que <span class="hl">precisa de reforço</span>. Você descobre antes da prova.</p>
+      <ul class="dp-list">
+        <li><span class="dp-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Aproveitamento geral, questões resolvidas e acertos</li>
+        <li><span class="dp-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Pontos fortes e matérias que precisam de reforço</li>
+        <li><span class="dp-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Faixas claras: Bom a partir de 70%, Atenção de 50% a 69%</li>
+      </ul>
+      <div class="dp-chips" role="group" aria-label="Resultado do último simulado">
+        <button type="button" class="dp-chip" data-view="tempo" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4"/></svg>Tempo total</button>
+        <button type="button" class="dp-chip" data-view="questao" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M8 17v-4M13 17V8M18 17v-7"/></svg>Por questão</button>
+        <button type="button" class="dp-chip" data-view="gabarito" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Ver gabarito</button>
+      </div>
+      <!-- Painel ilustrativo: exemplo de um bloco de 10 questões. -->
+      <div class="dp-mini" aria-live="polite">
+        <div class="dp-view is-on" data-panel-view="tempo"><small>Tempo total · 10 questões</small><strong>20 min 50 s</strong><p>Do início ao fim do bloco, com pausa descontada.</p></div>
+        <div class="dp-view" data-panel-view="questao"><small>Por questão</small><div class="dp-spark"><i style="height:29%"></i><i style="height:66%"></i><i style="height:45%"></i><i style="height:100%"></i><i style="height:57%"></i><i style="height:41%"></i><i style="height:83%"></i><i style="height:61%"></i><i style="height:33%"></i><i style="height:76%"></i></div><p>Média de ≈ 2 min por questão. As barras altas mostram onde você travou.</p></div>
+        <div class="dp-view" data-panel-view="gabarito"><small>Gabarito · 7 de 10</small><div class="dp-gab"><span class="is-ok"><small>1</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="is-ok"><small>2</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="is-x"><small>3</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span><span class="is-ok"><small>4</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="is-ok"><small>5</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="is-ok"><small>6</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="is-x"><small>7</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span><span class="is-ok"><small>8</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="is-x"><small>9</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span><span class="is-ok"><small>10</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></div></div>
+      </div>
+      <div class="dp-cta">
+        <a class="btn btn-primary" href="#oferta" data-checkout="prelancamento-60d">Garantir por R$ 47</a>
+        <a class="btn btn-ghost" href="#diagnostico">Fazer o diagnóstico</a>
+      </div>
+    </div>
+
+    <!-- Dados do cartão abaixo são ilustrativos (exemplo de tela), não estatísticas reais de usuários. -->
+    <div class="dp-stage" aria-label="Exemplo da tela de desempenho do Cognix" data-dp>
+      <span class="dp-glow" aria-hidden="true"></span>
+      <div class="dp-card">
+        <div class="dp-top"><img src="assets/cognix/icon.png" alt="" width="28" height="28"><b>Desempenho</b><span>Toque em uma matéria</span></div>
+
+        <div class="dp-stats">
+          <div class="dp-stat dp-ring-w"><span class="dp-ring" style="--p:64"><b>64%</b></span><small>Aproveitamento geral</small></div>
+          <div class="dp-stat"><small>Questões resolvidas</small><strong>412</strong></div>
+          <div class="dp-stat"><small>Acertos</small><strong>264</strong></div>
+        </div>
+
+        <div class="dp-sec">Pontos fortes <em class="is-bom">Bom · 70%+</em></div>
+        <div class="dp-rows">
+          <button type="button" class="dp-row" aria-pressed="false" data-subj="Ética profissional" data-band="bom"><span class="dp-thumb"><img src="assets/cognix/covers/etica_profissional.jpg" alt="" loading="lazy"></span><div><b>Ética profissional</b><div class="dp-bar"><i class="is-bom" style="width:82%"></i></div></div><span>82%</span></button>
+          <button type="button" class="dp-row" aria-pressed="false" data-subj="Direito Constitucional" data-band="bom"><span class="dp-thumb"><img src="assets/cognix/covers/direito_constitucional.jpg" alt="" loading="lazy"></span><div><b>Direito Constitucional</b><div class="dp-bar"><i class="is-bom" style="width:74%"></i></div></div><span>74%</span></button>
+        </div>
+
+        <div class="dp-sec">Precisa de reforço <em class="is-at">Atenção · 50–69%</em></div>
+        <div class="dp-rows">
+          <button type="button" class="dp-row" aria-pressed="false" data-subj="Direito Penal" data-band="at"><span class="dp-thumb"><img src="assets/cognix/covers/direito_penal.jpg" alt="" loading="lazy"></span><div><b>Direito Penal</b><div class="dp-bar"><i class="is-at" style="width:61%"></i></div></div><span>61%</span></button>
+          <button type="button" class="dp-row" aria-pressed="false" data-subj="Direito Civil" data-band="at"><span class="dp-thumb"><img src="assets/cognix/covers/direito_civil.jpg" alt="" loading="lazy"></span><div><b>Direito Civil</b><div class="dp-bar"><i class="is-at" style="width:53%"></i></div></div><span>53%</span></button>
+        </div>
+
+        <div class="dp-detail" data-dp-detail aria-live="polite">
+          <p><b data-dp-name>Direito Penal</b><span data-dp-msg>Precisa de reforço: revise com o Cog.</span></p>
+          <a class="dp-detail-btn" href="#agente" data-dp-link>Revisar meus erros</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    var sec = document.getElementById('imagens'); if (!sec) return;
+    var chips = sec.querySelectorAll('.dp-chip'), views = sec.querySelectorAll('[data-panel-view]');
+    chips.forEach(function (c) { c.addEventListener('click', function () {
+      chips.forEach(function (x) { x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
+      views.forEach(function (v) { v.classList.toggle('is-on', v.getAttribute('data-panel-view') === c.getAttribute('data-view')); });
+    }); });
+    var rows = sec.querySelectorAll('.dp-row');
+    var name = sec.querySelector('[data-dp-name]'), msg = sec.querySelector('[data-dp-msg]'), link = sec.querySelector('[data-dp-link]'), det = sec.querySelector('[data-dp-detail]');
+    function pick(r) {
+      rows.forEach(function (x) { x.setAttribute('aria-pressed', x === r ? 'true' : 'false'); });
+      var bom = r.getAttribute('data-band') === 'bom';
+      name.textContent = r.getAttribute('data-subj');
+      msg.textContent = bom ? 'Ponto forte: mantenha o ritmo com questões da trilha.' : 'Precisa de reforço: revise com o Cog.';
+      link.textContent = bom ? 'Ver questões' : 'Revisar meus erros';
+      link.setAttribute('href', bom ? '#funcionalidades' : '#agente');
+      det.classList.toggle('is-bom', bom);
+      det.classList.remove('is-pop'); void det.offsetWidth; det.classList.add('is-pop');
+    }
+    rows.forEach(function (r) { r.addEventListener('click', function () { pick(r); }); });
+    pick(rows[2]);
+  })();
+  </script>
+</section>

@@ -1,0 +1,149 @@
+<style>
+  #cta-final { position: relative; overflow: hidden; padding: 128px 0; background: var(--ink); color: var(--on-dark); text-align: center; isolation: isolate; }
+  #cta-final::before { content: ''; position: absolute; z-index: -1; left: 50%; top: 30%; width: 520px; height: 420px; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(198,255,0,.18), transparent); }
+  #cta-final .cf-wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+  #cta-final .cf-icon { width: 104px; height: 104px; margin: 0 auto; border-radius: 26px; box-shadow: 0 0 40px rgba(198,255,0,.45); }
+  #cta-final .cf-title { margin-top: 30px; font-family: var(--font-display); font-weight: 400; font-size: clamp(44px, 6.4vw, 84px); line-height: 1.02; letter-spacing: -.04em; color: var(--on-dark); }
+  #cta-final .cf-title .hl { display: inline-block; margin-top: 4px; padding: 0 .16em .04em; }
+  #cta-final .cf-stores { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+  #cta-final .cf-store { display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 18px 0 14px; border-radius: 12px; background: #000; border: 1px solid rgba(244,245,242,.45); color: #fff; text-align: left; transition: transform .18s, border-color .18s; }
+  #cta-final .cf-store:hover { transform: translateY(-2px); border-color: #fff; }
+  #cta-final .cf-store:active { transform: translateY(1px) scale(.98); }
+  #cta-final .cf-store img { width: 26px; height: 26px; object-fit: contain; }
+  #cta-final .cf-store small { display: block; font-size: 10px; line-height: 1.1; letter-spacing: .02em; color: rgba(255,255,255,.8); }
+  #cta-final .cf-store strong { display: block; font-size: 18px; font-weight: 600; line-height: 1.15; letter-spacing: -.01em; }
+  #cta-final .cf-or { margin-top: 30px; font-size: 15px; color: var(--on-dark-muted); }
+  #cta-final .cf-btn { margin-top: 14px; }
+
+  #contato { padding: 64px 0 0; }
+  #contato .ct-wrap { max-width: 908px; margin: 0 auto; padding: 0 24px; }
+  #contato .ct-card { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 28px 32px; border-radius: 22px; background: #fff; border: 1px solid #E3E4E0; }
+  #contato .ct-title { font-family: var(--font-display); font-weight: 400; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.15; letter-spacing: -.02em; color: var(--ink); }
+  #contato .ct-text { margin-top: 6px; font-size: 16px; color: var(--muted); }
+  @media (max-width: 620px) { #contato .ct-card { flex-direction: column; align-items: flex-start; padding: 24px; } #contato .btn { width: 100%; } }
+
+  #faq { padding: 96px 0 112px; }
+  #faq .fq-wrap { max-width: 908px; margin: 0 auto; padding: 0 24px; }
+  #faq .fq-title { text-align: center; font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 3.6vw, 48px); line-height: 1.05; letter-spacing: -.03em; color: var(--ink); }
+  #faq .fq-tools { display: flex; justify-content: flex-end; max-width: 860px; margin: 32px auto 0; }
+  #faq .faq { max-width: 860px; margin: 14px auto 0; border-top: 1px solid #E3E4E0; }
+  #faq .fq-cta { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; max-width: 860px; margin: 40px auto 0; padding: 22px 26px; border-radius: 20px; background: var(--ink); color: var(--on-dark); }
+  #faq .fq-cta p { font-family: var(--font-display); font-size: clamp(19px, 1.8vw, 23px); line-height: 1.2; letter-spacing: -.02em; }
+  #faq .fq-cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  #faq .fq-cta .btn-ghost { color: var(--on-dark); border-color: rgba(244,245,242,.28); }
+  #faq .fq-cta .btn-ghost:hover { background: var(--on-dark); color: var(--ink); }
+  @media (max-width: 560px) { #faq .fq-tools { justify-content: center; } #faq .fq-cta { padding: 22px 18px; } #faq .fq-cta-actions, #faq .fq-cta-actions .btn { width: 100%; } }
+  #faq .faq-item { border-bottom: 1px solid #E3E4E0; }
+  #faq .faq-q { padding: 22px 12px; margin: 0 -12px; width: calc(100% + 24px); border-radius: 14px; font-size: 18px; font-weight: 700; line-height: 1.35; color: var(--ink); transition: background .15s; }
+  #faq .faq-q::after { content: none; }
+  #faq .faq-q:hover { background: #fff; }
+  #faq .fq-ico { flex: none; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: #fff; border: 1.5px solid var(--ink); color: var(--ink); transition: background .15s, transform .25s; }
+  #faq .faq-q:hover .fq-ico, #faq .faq-item.is-open .fq-ico { background: var(--lime); }
+  #faq .faq-item.is-open .fq-ico { transform: rotate(45deg); }
+  #faq .fq-ico svg { width: 16px; height: 16px; }
+  #faq .faq-a > div { padding: 0 56px 24px 0; font-size: 16.5px; line-height: 1.6; color: var(--muted); }
+  #faq .faq-a b { color: var(--ink); }
+  @media (max-width: 620px) { #faq { padding: 72px 0 80px; } #faq .faq-q { font-size: 16px; } #faq .faq-a > div { padding-right: 0; } }
+</style>
+
+<section id="cta-final" class="section--dark">
+  <div class="cf-wrap">
+    <img class="cf-icon" src="assets/cognix/icon.png" alt="Cognix">
+    <h2 class="cf-title">Baixe grátis<br><span class="hl">agora</span></h2>
+    <div class="cf-stores">
+      <!-- TODO: link da App Store (app ainda sem id publicado) -->
+      <a href="#" class="cf-store"><img src="assets/icons/app-store.svg" alt=""><span><small>Baixar na</small><strong>App Store</strong></span></a>
+      <a href="https://play.google.com/store/apps/details?id=com.cognixhub.app" target="_blank" rel="noopener" class="cf-store"><img src="assets/icons/google-play.svg" alt=""><span><small>DISPONÍVEL NO</small><strong>Google Play</strong></span></a>
+    </div>
+    <p class="cf-or">Quer tudo liberado até a prova? São 60 dias de acesso completo no pré-lançamento.</p>
+    <a class="btn btn-primary cf-btn" href="#oferta" data-checkout="prelancamento-60d">Garantir por R$ 47</a>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="ct-wrap">
+    <div class="ct-card">
+      <div>
+        <h2 class="ct-title">Ainda ficou com alguma dúvida?</h2>
+        <p class="ct-text">Fale com o time do Cognix.</p>
+      </div>
+      <!-- TODO: canal de suporte (e-mail ou WhatsApp) não informado -->
+      <a href="#" class="btn btn-dark">Falar com o suporte</a>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="fq-wrap">
+    <p class="eyebrow center" style="display:block">Dúvidas</p>
+    <h2 class="fq-title">Perguntas <span class="hl">frequentes</span></h2>
+    <div class="fq-tools"><button type="button" class="btn btn-ghost btn-sm fq-all" aria-pressed="false">Abrir todas</button></div>
+    <div class="faq">
+      <div class="faq-item">
+        <button class="faq-q" type="button"><span>Quando é a 1ª fase do 48º Exame de Ordem?</span><span class="fq-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><div>Pelo edital da FGV, a data prevista é <b>domingo, 10 de janeiro de 2027</b>, das 13h às 18h (horário de Brasília).</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button"><span>Quantas questões tem a prova e quantas preciso acertar?</span><span class="fq-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><div>São <b>80 questões</b> de múltipla escolha. Para passar para a 2ª fase, você precisa de <b>40 acertos</b>.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button"><span>O que é o pré-lançamento de R$ 47?</span><span class="fq-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><div>São <b>60 dias de acesso completo</b> ao Cognix por R$ 47, o que cobre a prova de 10/01. O acesso libera todas as questões, trilhas, análise de desempenho, plano de estudos e os professores por voz Cog e Nix (até 2 horas por mês).</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button"><span>As questões são reais da OAB?</span><span class="fq-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><div>Sim. São mais de 2.600 questões reais do Exame de Ordem, das provas aplicadas pela FGV de 2010 a 2026, organizadas por matéria e por assunto.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button"><span>Quais matérias estão no app?</span><span class="fq-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><div>As 17 matérias do Exame de Ordem, divididas em 102 temas, de Ética Profissional a Processo Penal, passando por Direito Civil, Constitucional, Administrativo, Penal, Tributário, do Trabalho e as demais.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button"><span>Como funcionam os professores por voz?</span><span class="fq-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><div>Você conversa com o Cog ou com a Nix como numa ligação: pode pedir para explicar um tema, fazer uma pergunta ou revisar seus erros. Eles também dão dicas durante as questões. No Premium, são até 2 horas de conversa por mês.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button"><span>Funciona no iPhone e no Android?</span><span class="fq-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><div>Sim, o Cognix é feito para iOS e Android, com tema claro e escuro.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button"><span>Posso testar antes de pagar?</span><span class="fq-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><div>Pode. Baixe o app e use o teste grátis de 3 dias para conhecer as questões, a trilha e o desempenho antes de assinar.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button"><span>Quais são os planos regulares?</span><span class="fq-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><div>Dentro do app, o Premium tem plano Mensal de R$ 29,90/mês e Anual de R$ 299/ano. No pré-lançamento, R$ 47 dão 60 dias de acesso completo (no mensal, 60 dias custariam R$ 59,80).</div></div>
+      </div>
+    </div>
+    <div class="fq-cta">
+      <p>Pronto para treinar com questões reais?</p>
+      <div class="fq-cta-actions">
+        <a class="btn btn-primary" href="#oferta" data-checkout="prelancamento-60d">Garantir por R$ 47</a>
+        <!-- TODO: canal de suporte (e-mail ou WhatsApp) não informado -->
+        <a class="btn btn-ghost" href="#contato">Falar com o suporte</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var root = document.getElementById('faq'); if (!root) return;
+  var btn = root.querySelector('.fq-all'), items = root.querySelectorAll('.faq-item');
+  function sync() {
+    var all = Array.prototype.every.call(items, function (i) { return i.classList.contains('is-open'); });
+    btn.textContent = all ? 'Fechar todas' : 'Abrir todas'; btn.setAttribute('aria-pressed', String(all));
+  }
+  btn.addEventListener('click', function () {
+    var open = btn.getAttribute('aria-pressed') !== 'true';
+    items.forEach(function (i) {
+      var a = i.querySelector('.faq-a');
+      i.classList.toggle('is-open', open);
+      a.style.maxHeight = open ? a.scrollHeight + 'px' : 0;
+    });
+    sync();
+  });
+  items.forEach(function (i) { i.querySelector('.faq-q').addEventListener('click', function () { setTimeout(sync, 0); }); });
+})();
+</script>

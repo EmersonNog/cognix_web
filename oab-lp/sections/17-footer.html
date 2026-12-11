@@ -1,0 +1,139 @@
+<style>
+  #footer { padding: 72px 0 32px; background: var(--bg); border-top: 1px solid #E3E4E0; color: var(--muted); }
+  #footer .ft-wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+  #footer .ft-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.1fr; gap: 32px; }
+  #footer .ft-logo { display: inline-flex; align-items: center; gap: 10px; }
+  #footer .ft-logo img { width: 40px; height: 40px; border-radius: 11px; }
+  #footer .ft-logo span { font-family: var(--font-display); font-size: 28px; line-height: 1; letter-spacing: -.04em; color: var(--ink); }
+  #footer .ft-about { max-width: 340px; margin-top: 18px; font-size: 15px; line-height: 1.55; }
+  #footer .ft-site { display: inline-block; margin-top: 14px; font-size: 15px; font-weight: 600; color: var(--ink); }
+  #footer .ft-site:hover { text-decoration: underline; text-underline-offset: 3px; }
+  #footer h4 { font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); }
+  #footer ul { list-style: none; display: grid; gap: 14px; margin-top: 20px; }
+  #footer ul a { font-size: 15px; font-weight: 500; color: var(--muted); transition: color .15s; }
+  #footer ul a:hover { color: var(--ink); }
+  #footer .ft-stores { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 20px; }
+  #footer .ft-store { display: inline-flex; align-items: center; gap: 10px; height: 50px; min-width: 168px; padding: 0 16px 0 12px; border-radius: 12px; background: #000; color: #fff; transition: transform .18s; }
+  #footer .ft-store:hover { transform: translateY(-2px); }
+  #footer .ft-store:active { transform: translateY(1px) scale(.98); }
+  #footer .ft-store img { width: 24px; height: 24px; object-fit: contain; }
+  #footer .ft-store small { display: block; font-size: 10px; line-height: 1.1; color: rgba(255,255,255,.8); }
+  #footer .ft-store strong { display: block; font-size: 16px; font-weight: 600; line-height: 1.15; }
+  #footer .ft-legal { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px 24px; flex-wrap: wrap; margin-top: 56px; padding-top: 22px; border-top: 1px solid #E3E4E0; font-size: 13.5px; }
+  #footer .ft-legal p:first-child { color: var(--ink); font-weight: 600; }
+  #footer .ft-tm { max-width: 560px; flex: 1; }
+  #footer .ft-top { flex: none; color: var(--ink); }
+  #footer .ft-top:hover { background: var(--ink); color: var(--on-dark); }
+  @media (max-width: 560px) { #footer .ft-top { width: 100%; } }
+  @media (max-width: 960px) { #footer .ft-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { #footer .ft-grid { grid-template-columns: 1fr; } }
+
+  #sticky-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; height: 72px; display: flex; align-items: center; background: var(--ink); color: var(--on-dark); border-top: 1px solid rgba(244,245,242,.12); transition: transform .3s ease; }
+  #sticky-cta.is-hidden { transform: translateY(100%); }
+  #sticky-cta .sc-count b[data-countdown-sec] { color: var(--lime); min-width: 1.3em; display: inline-block; text-align: right; }
+  #sticky-cta .sc-inner { width: 100%; max-width: 908px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  #sticky-cta .sc-left { display: flex; align-items: center; gap: 22px; min-width: 0; }
+  #sticky-cta .sc-price small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--on-dark-muted); }
+  #sticky-cta .sc-price strong { display: block; font-family: var(--font-display); font-weight: 400; font-size: 24px; line-height: 1.1; letter-spacing: -.02em; color: var(--lime); white-space: nowrap; }
+  #sticky-cta .sc-price strong span { font-family: var(--font); font-size: 13px; font-weight: 600; letter-spacing: 0; color: var(--on-dark); }
+  #sticky-cta .sc-count { display: flex; align-items: baseline; gap: 4px; padding-left: 22px; border-left: 1px solid rgba(244,245,242,.16); font-size: 13px; color: var(--on-dark-muted); white-space: nowrap; }
+  #sticky-cta .sc-count b { font-family: var(--font-display); font-weight: 400; font-size: 18px; color: var(--on-dark); font-variant-numeric: tabular-nums; }
+  #sticky-cta .sc-count em { font-style: normal; margin-right: 6px; }
+  #sticky-cta .btn { padding: 14px 24px; font-size: 15px; }
+  @media (max-width: 760px) { #sticky-cta .sc-count { display: none; } }
+  @media (max-width: 420px) { #sticky-cta .sc-inner { padding: 0 14px; } #sticky-cta .btn { padding: 12px 16px; font-size: 14px; } #sticky-cta .sc-price strong { font-size: 20px; } }
+</style>
+
+<footer id="footer">
+  <div class="ft-wrap">
+    <div class="ft-grid">
+      <div>
+        <a href="#" class="ft-logo" aria-label="Cognix"><img src="assets/cognix/icon.png" alt=""><span>cognix</span></a>
+        <p class="ft-about">Questões reais da OAB, trilha com checkpoint, professores por voz e plano de estudos em um só app.</p>
+        <a class="ft-site" href="https://cognix-hub.com" target="_blank" rel="noopener">cognix-hub.com</a>
+        <!-- TODO: e-mail de suporte e perfis sociais (Instagram, TikTok, LinkedIn) do Cognix não informados -->
+      </div>
+      <div>
+        <h4>Cognix</h4>
+        <ul>
+          <li><a href="#oferta">Pré-lançamento</a></li>
+          <li><a href="#comparativo">Questões x aula</a></li>
+          <li><a href="#contagem">Contagem regressiva</a></li>
+          <li><a href="#faq">Perguntas frequentes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="https://mkt.cognix-hub.com/termos-de-uso" target="_blank" rel="noopener">Termos de uso</a></li>
+          <li><a href="https://mkt.cognix-hub.com/politica-de-privacidade" target="_blank" rel="noopener">Política de privacidade</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Baixe o app</h4>
+        <div class="ft-stores">
+          <a href="https://play.google.com/store/apps/details?id=com.cognixhub.app" target="_blank" rel="noopener" class="ft-store"><img src="assets/icons/google-play.svg" alt=""><span><small>DISPONÍVEL NO</small><strong>Google Play</strong></span></a>
+          <!-- TODO: link da App Store (app ainda sem id publicado) -->
+          <a href="#" class="ft-store"><img src="assets/icons/app-store.svg" alt=""><span><small>Baixar na</small><strong>App Store</strong></span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ft-legal">
+      <p>© 2026 Cognix</p>
+      <p class="ft-tm">OAB e FGV são marcas de seus titulares; o Cognix não é afiliado.</p>
+      <button type="button" class="btn btn-ghost btn-sm ft-top" data-ft-top>Voltar ao topo <span aria-hidden="true">↑</span></button>
+    </div>
+  </div>
+</footer>
+
+<div id="sticky-cta">
+  <div class="sc-inner">
+    <div class="sc-left">
+      <div class="sc-price" data-offer-price="47" data-offer-days="60">
+        <small>Pré-lançamento</small>
+        <strong>R$ 47 <span>· 60 dias</span></strong>
+      </div>
+      <div class="sc-count" aria-label="Tempo até a 1ª fase">
+        <em>Prova em</em><b data-countdown-days>31</b>d <b data-countdown-hours>00</b>h <b data-countdown-min>00</b>m <b data-countdown-sec>00</b>s
+      </div>
+    </div>
+    <a class="btn btn-primary" href="#oferta" data-checkout="prelancamento-60d">Garantir por R$ 47</a>
+  </div>
+</div>
+
+<script>
+(function () {
+  /* Voltar ao topo */
+  var top = document.querySelector('#footer [data-ft-top]');
+  if (top) top.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    var first = document.querySelector('a, button'); if (first) first.focus({ preventScroll: true });
+  });
+
+  var bar = document.getElementById('sticky-cta'); if (!bar) return;
+  /* Contagem com segundos, só na barra fixa (alvo: 1ª fase, 10/01/2027 13h de Brasília) */
+  var target = new Date('2027-01-10T13:00:00-03:00').getTime();
+  var q = function (s) { return bar.querySelector(s); };
+  var el = { d: q('[data-countdown-days]'), h: q('[data-countdown-hours]'), m: q('[data-countdown-min]'), s: q('[data-countdown-sec]') };
+  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+  function tick() {
+    var t = Math.max(0, Math.floor((target - Date.now()) / 1000));
+    el.d.textContent = Math.floor(t / 86400); el.h.textContent = pad(Math.floor(t % 86400 / 3600));
+    el.m.textContent = pad(Math.floor(t % 3600 / 60)); el.s.textContent = pad(t % 60);
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* Esconde a barra enquanto a oferta está na tela */
+  var oferta = document.getElementById('oferta');
+  if (oferta && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        bar.classList.toggle('is-hidden', e.isIntersecting);
+        bar.setAttribute('aria-hidden', String(e.isIntersecting));
+        bar.querySelectorAll('a').forEach(function (a) { a.tabIndex = e.isIntersecting ? -1 : 0; });
+      });
+    }, { threshold: 0.15 }).observe(oferta);
+  }
+})();
+</script>
