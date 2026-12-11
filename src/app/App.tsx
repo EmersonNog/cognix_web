@@ -2,7 +2,6 @@ import { useMetaPixelPageTracking } from '@/app/controller/useMetaPixelPageTrack
 import { useLandingPageController } from '@/app/controller/useLandingPageController'
 import { ContactPageView } from '@/app/view/ContactPageView'
 import { LegalPageView } from '@/app/view/LegalPageView'
-import { LandingPageView } from '@/app/view/LandingPageView'
 import { SubscriptionPageView } from '@/app/view/SubscriptionPageView'
 
 function App() {
@@ -23,7 +22,9 @@ function App() {
     return <SubscriptionPageView isScrolled={isScrolled} />
   }
 
-  return <LandingPageView isScrolled={isScrolled} />
+  // A página inicial agora é a LP estática em public/oab (rota /oab).
+  window.location.replace(`/oab/${window.location.hash}`)
+  return null
 }
 
 export default App

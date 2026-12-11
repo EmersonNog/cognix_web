@@ -16,6 +16,12 @@
     <meta name="theme-color" content="#0d0717" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Cognix IA</title>
+    <script>
+      // Raiz do site: abre a LP da OAB (public/oab). Rotas como /termos-de-uso seguem no app React.
+      if (location.pathname === '/' && !location.hash.startsWith('#/')) {
+        location.replace('/oab/' + location.hash)
+      }
+    </script>
   </head>
   <body>
     <noscript>

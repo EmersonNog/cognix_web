@@ -20,7 +20,7 @@ export function PlanSelectionPanel({
     <div>
       <div className="mb-8 flex flex-col items-start gap-5">
         <a
-          href="/#planos"
+          href="/oab/#oferta"
           className="inline-flex items-center gap-2 text-[14px] font-semibold text-[var(--slate)] transition-colors duration-150 hover:text-[var(--primary)]"
         >
           <ArrowLeft className="h-4 w-4" strokeWidth={2.4} />
