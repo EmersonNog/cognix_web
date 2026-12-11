@@ -18,7 +18,7 @@ export function SubscriptionPageView({ isScrolled }: SubscriptionPageViewProps) 
       <HeaderSection isScrolled={isScrolled} />
 
       <main>
-        <section className="relative overflow-hidden bg-[radial-gradient(60%_44%_at_82%_10%,rgba(216,173,77,0.14),transparent_62%),linear-gradient(180deg,#0d0717_0%,#12091f_100%)] pb-[104px] pt-[88px] max-[720px]:pb-[72px] max-[720px]:pt-[64px]">
+        <section className="relative overflow-hidden bg-[var(--bg)] pb-[104px] pt-[88px] max-[720px]:pb-[72px] max-[720px]:pt-[64px]">
           <div className={containerClass}>
             {checkout.isConfirmed ? (
               <SubscriptionSuccessPanel

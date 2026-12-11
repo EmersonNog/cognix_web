@@ -3,6 +3,7 @@ import { Smartphone } from 'lucide-react'
 
 import { GOOGLE_PLAY_URL } from '@/app/model/app-links'
 import { navItems } from '@/app/model/landing-navigation'
+import { Brand } from '@/app/view/components/Brand'
 import { containerClass } from '@/app/view/viewTokens'
 
 type HeaderSectionProps = {
@@ -14,17 +15,12 @@ export function HeaderSection({ isScrolled }: HeaderSectionProps) {
     <header
       id="nav"
       className={clsx(
-        'sticky top-0 z-40 border-b border-transparent bg-[#0d0717]/[0.78] backdrop-blur-[14px] transition-[border-color,background] duration-200',
-        isScrolled && 'border-b-[var(--border)] bg-[#0d0717]/[0.94]',
+        'sticky top-0 z-40 border-b border-transparent bg-[#f1f2ee]/[0.85] backdrop-blur-[14px] transition-[border-color,background] duration-200',
+        isScrolled && 'border-b-[var(--border)] bg-[#f1f2ee]/[0.96]',
       )}
     >
       <div className={`${containerClass} flex h-[72px] items-center justify-between gap-6`}>
-        <a
-          href="/"
-          className="font-[var(--font-display)] text-[24px] font-bold tracking-[-0.02em] text-[var(--ink)] transition-colors duration-150 hover:text-[var(--primary)]"
-        >
-          Cognix.
-        </a>
+        <Brand href="/" className="text-[26px]" logoWrapperClassName="h-[36px] w-[36px] rounded-[10px]" />
 
         <nav
           aria-label="Seções"
@@ -34,7 +30,7 @@ export function HeaderSection({ isScrolled }: HeaderSectionProps) {
             <a
               key={item.href}
               href={item.href}
-              className="rounded-[10px] px-[14px] py-[10px] text-[15px] font-medium text-[var(--slate)] transition-colors duration-150 hover:bg-white/[0.05] hover:text-[var(--ink)]"
+              className="rounded-[10px] px-[14px] py-[10px] text-[15px] font-medium text-[var(--slate)] transition-colors duration-150 hover:bg-[var(--bg-muted)] hover:text-[var(--ink)]"
             >
               {item.label}
             </a>
@@ -47,9 +43,9 @@ export function HeaderSection({ isScrolled }: HeaderSectionProps) {
             target="_blank"
             rel="noreferrer"
             aria-label="Baixar o app Cognix na Google Play"
-            className="group inline-flex h-[46px] items-center gap-3 rounded-[999px] border border-[var(--border)] bg-white/[0.035] px-4 text-left text-[var(--ink)] shadow-[var(--shadow-sm)] backdrop-blur-[8px] transition-[transform,border-color,background] duration-150 hover:-translate-y-px hover:border-[rgba(216,173,77,0.38)] hover:bg-white/[0.07]"
+            className="group inline-flex h-[46px] items-center gap-3 rounded-[999px] border border-[var(--border)] bg-white px-4 text-left text-[var(--ink)] shadow-[var(--shadow-sm)] backdrop-blur-[8px] transition-[transform,border-color,background] duration-150 hover:-translate-y-px hover:border-[rgba(27,29,31,0.38)] hover:bg-white"
           >
-            <span className="grid h-8 w-8 place-items-center rounded-full bg-[var(--primary-50)] text-[var(--primary)] transition-colors duration-150 group-hover:bg-[var(--primary)] group-hover:text-[#100816]">
+            <span className="grid h-8 w-8 place-items-center rounded-full bg-[var(--primary-50)] text-[var(--ink)] transition-colors duration-150 group-hover:bg-[var(--primary)] group-hover:text-[var(--ink)]">
               <Smartphone className="h-4 w-4" strokeWidth={2.3} />
             </span>
             <span className="flex flex-col leading-none">

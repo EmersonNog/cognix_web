@@ -11,7 +11,7 @@ type ContactPageViewProps = {
 }
 
 const inputClass =
-  'w-full rounded-[18px] border border-[var(--border)] bg-white/[0.04] px-4 py-3 text-[15px] text-[var(--ink)] outline-none transition-[border-color,box-shadow,background] duration-150 placeholder:text-[var(--slate-2)] focus:border-[var(--primary)] focus:bg-white/[0.06] focus:shadow-[0_0_0_4px_var(--ring)]'
+  'w-full rounded-[18px] border border-[var(--border)] bg-white px-4 py-3 text-[15px] text-[var(--ink)] outline-none transition-[border-color,box-shadow,background] duration-150 placeholder:text-[var(--slate-2)] focus:border-[var(--ink)] focus:bg-white focus:shadow-[0_0_0_4px_var(--ring)]'
 
 export function ContactPageView({ isScrolled }: ContactPageViewProps) {
   const { feedback, form, handleSubmit, isSubmitting, status, updateField } =
@@ -22,13 +22,13 @@ export function ContactPageView({ isScrolled }: ContactPageViewProps) {
       <HeaderSection isScrolled={isScrolled} />
 
       <main>
-        <section className="bg-[radial-gradient(60%_44%_at_82%_10%,rgba(216,173,77,0.12),transparent_62%),linear-gradient(180deg,#0d0717_0%,#12091f_100%)] py-[88px] max-[720px]:py-[64px]">
+        <section className="bg-[var(--bg)] py-[88px] max-[720px]:py-[64px]">
           <div className={containerClass}>
             <div className="mx-auto grid max-w-[980px] grid-cols-[0.9fr_1.1fr] gap-8 max-[860px]:grid-cols-1">
               <div>
                 <Eyebrow className="mb-5">Contato</Eyebrow>
 
-                <h1 className="mb-5 font-[var(--font-display)] text-[clamp(34px,5vw,56px)] font-extrabold leading-[1.05] tracking-[-0.04em] text-[var(--ink)]">
+                <h1 className="mb-5 font-[family-name:var(--font-display)] text-[clamp(34px,5vw,56px)] font-extrabold leading-[1.05] tracking-[-0.04em] text-[var(--ink)]">
                   Fale conosco
                 </h1>
 
@@ -43,11 +43,11 @@ export function ContactPageView({ isScrolled }: ContactPageViewProps) {
                 className="rounded-[28px] border border-[var(--border)] bg-[var(--surface-card)] p-8 shadow-[var(--shadow-md)] max-[720px]:p-6"
               >
                 <div className="mb-6 flex items-center gap-3">
-                  <span className="grid h-12 w-12 place-items-center rounded-[16px] bg-[var(--primary-50)] text-[var(--primary)]">
+                  <span className="grid h-12 w-12 place-items-center rounded-[16px] bg-[var(--primary-50)] text-[var(--ink)]">
                     <Mail className="h-6 w-6" strokeWidth={2.2} />
                   </span>
                   <div>
-                    <h2 className="font-[var(--font-display)] text-[24px] font-bold tracking-[-0.02em] text-[var(--ink)]">
+                    <h2 className="font-[family-name:var(--font-display)] text-[24px] font-bold tracking-[-0.02em] text-[var(--ink)]">
                       Enviar email
                     </h2>
                     <p className="text-[14px] text-[var(--slate)]">

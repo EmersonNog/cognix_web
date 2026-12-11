@@ -28,7 +28,7 @@ export function CouponSection({
           type="checkbox"
           checked={isCouponEnabled}
           onChange={onCouponToggle}
-          className="h-4 w-4 rounded border border-[var(--border)] accent-[var(--primary)]"
+          className="h-4 w-4 rounded border border-[var(--border)] accent-[var(--ink)]"
         />
         Usar cupom
       </label>
@@ -58,7 +58,7 @@ export function CouponSection({
               className={clsx(
                 'mt-2 text-[12px] leading-[1.45]',
                 isCouponCodeInvalid
-                  ? 'text-[rgba(255,158,158,0.95)]'
+                  ? 'text-[var(--danger)]'
                   : 'text-[var(--slate-2)]',
               )}
             >

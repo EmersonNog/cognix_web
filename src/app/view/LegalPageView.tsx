@@ -15,12 +15,12 @@ export function LegalPageView({ isScrolled, page }: LegalPageViewProps) {
       <HeaderSection isScrolled={isScrolled} />
 
       <main>
-        <section className="bg-[radial-gradient(60%_44%_at_82%_10%,rgba(216,173,77,0.12),transparent_62%),linear-gradient(180deg,#0d0717_0%,#12091f_100%)] pb-10 pt-[88px] max-[720px]:pb-8 max-[720px]:pt-[64px]">
+        <section className="bg-[var(--bg)] pb-10 pt-[88px] max-[720px]:pb-8 max-[720px]:pt-[64px]">
           <div className={containerClass}>
             <div className="mx-auto max-w-[860px]">
               <Eyebrow className="mb-5">{page.eyebrow}</Eyebrow>
 
-              <h1 className="mb-5 font-[var(--font-display)] text-[clamp(34px,5vw,56px)] font-extrabold leading-[1.05] tracking-[-0.04em] text-[var(--ink)]">
+              <h1 className="mb-5 font-[family-name:var(--font-display)] text-[clamp(34px,5vw,56px)] font-extrabold leading-[1.05] tracking-[-0.04em] text-[var(--ink)]">
                 {page.title}
               </h1>
 
@@ -43,7 +43,7 @@ export function LegalPageView({ isScrolled, page }: LegalPageViewProps) {
                   key={section.title}
                   className="border-b border-[var(--border)] py-8 first:pt-0 last:border-b-0 last:pb-0"
                 >
-                  <h2 className="mb-4 font-[var(--font-display)] text-[24px] font-bold tracking-[-0.02em] text-[var(--ink)]">
+                  <h2 className="mb-4 font-[family-name:var(--font-display)] text-[24px] font-bold tracking-[-0.02em] text-[var(--ink)]">
                     {section.title}
                   </h2>
 

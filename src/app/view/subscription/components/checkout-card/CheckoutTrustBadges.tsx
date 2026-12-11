@@ -11,13 +11,13 @@ const checkoutTrustBadges: CheckoutTrustBadge[] = [
   },
   {
     icon: LockKeyhole,
-    iconClassName: 'text-[var(--primary)]',
+    iconClassName: 'text-[var(--ink)]',
     label: 'Checkout protegido',
   },
   {
     className: 'col-span-2',
     icon: Mail,
-    iconClassName: 'text-[var(--secondary)]',
+    iconClassName: 'text-[var(--ink)]',
     label: 'O acesso sera enviado para o email informado.',
   },
 ]
@@ -30,7 +30,7 @@ export function CheckoutTrustBadges() {
           <span
             key={label}
             className={clsx(
-              'flex items-center gap-2 rounded-[14px] border border-[var(--border)] bg-white/[0.035] px-3 py-2',
+              'flex items-center gap-2 rounded-[14px] border border-[var(--border)] bg-white px-3 py-2',
               className,
             )}
           >

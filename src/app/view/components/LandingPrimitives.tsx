@@ -53,13 +53,13 @@ export function Eyebrow({ children, className, dotClassName }: EyebrowProps) {
   return (
     <span
       className={clsx(
-        'inline-flex items-center gap-2 rounded-[999px] border border-[color:color-mix(in_oklab,var(--primary)_28%,transparent)] bg-[var(--primary-50)] px-3 py-1.5 font-[var(--font-body)] text-[13px] font-bold uppercase tracking-[0.08em] text-[var(--primary)]',
+        'inline-flex items-center gap-2 rounded-[999px] border border-[color:color-mix(in_oklab,var(--primary)_28%,transparent)] bg-[var(--primary-50)] px-3 py-1.5 font-[var(--font-body)] text-[13px] font-bold uppercase tracking-[0.08em] text-[var(--ink)]',
         className,
       )}
     >
       <span
         className={clsx(
-          'h-[6px] w-[6px] rounded-full bg-[var(--primary)] shadow-[0_0_0_4px_rgba(216,173,77,0.16)]',
+          'h-[6px] w-[6px] rounded-full bg-[var(--primary)] shadow-[0_0_0_4px_rgba(198,255,0,0.55)]',
           dotClassName,
         )}
       />
@@ -85,7 +85,7 @@ export function FloatCard({
     >
       {icon}
       <div>
-        <div className="font-[var(--font-display)] text-[14px] font-bold leading-[1.1] text-[var(--ink)]">
+        <div className="font-[family-name:var(--font-display)] text-[14px] font-bold leading-[1.1] text-[var(--ink)]">
           {title}
         </div>
         <div className="mt-0.5 text-[12px] text-[var(--slate-2)]">
@@ -98,8 +98,8 @@ export function FloatCard({
 
 export function ToneIcon({ tone, children, className }: ToneIconProps) {
   const toneClass = {
-    blue: 'bg-[var(--primary-50)] text-[var(--primary)]',
-    purple: 'bg-[var(--secondary-50)] text-[var(--secondary)]',
+    blue: 'bg-[var(--primary-50)] text-[var(--ink)]',
+    purple: 'bg-[var(--secondary-50)] text-[var(--ink)]',
     green: 'bg-[var(--success-50)] text-[var(--success)]',
     amber: 'bg-[var(--amber-50)] text-[var(--amber)]',
   }[tone]
@@ -120,12 +120,12 @@ export function BenefitCard({
   return (
     <article
       data-reveal
-      className="reveal flex flex-col gap-3 rounded-[20px] border border-[var(--border)] bg-[var(--surface-card)] px-[26px] py-[26px] shadow-[var(--shadow-sm)] transition-[transform,border-color,background] duration-200 hover:-translate-y-[2px] hover:border-[rgba(216,173,77,0.34)] hover:bg-[var(--surface-card-2)]"
+      className="reveal flex flex-col gap-3 rounded-[20px] border border-[var(--border)] bg-[var(--surface-card)] px-[26px] py-[26px] shadow-[var(--shadow-sm)] transition-[transform,border-color,background] duration-200 hover:-translate-y-[2px] hover:border-[rgba(27,29,31,0.34)] hover:bg-[var(--surface-card-2)]"
     >
       <ToneIcon tone={tone} className="h-11 w-11 rounded-[12px]">
         <LandingIcon name={icon} className="h-[22px] w-[22px]" strokeWidth={2} />
       </ToneIcon>
-      <h4 className="font-[var(--font-display)] text-[17px] font-bold tracking-[-0.01em] text-[var(--ink)]">
+      <h4 className="font-[family-name:var(--font-display)] text-[17px] font-bold tracking-[-0.01em] text-[var(--ink)]">
         {title}
       </h4>
       <p className="text-[14.5px] leading-[1.6] text-[var(--slate)]">
@@ -146,11 +146,11 @@ export function FaqItem({
       data-reveal
       open={open}
       onToggle={(event) => onOpenChange?.(event.currentTarget.open)}
-      className="reveal group mb-3 overflow-hidden rounded-[18px] border border-[var(--border)] bg-[var(--surface-card)] transition-[border-color,box-shadow,background] duration-200 open:border-[rgba(216,173,77,0.36)] open:bg-[var(--surface-card-2)] open:shadow-[var(--shadow-sm)]"
+      className="reveal group mb-3 overflow-hidden rounded-[18px] border border-[var(--border)] bg-[var(--surface-card)] transition-[border-color,box-shadow,background] duration-200 open:border-[rgba(27,29,31,0.36)] open:bg-[var(--surface-card-2)] open:shadow-[var(--shadow-sm)]"
     >
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-5 px-6 py-[22px] font-[var(--font-display)] text-[17px] font-semibold tracking-[-0.01em] text-[var(--ink)] [&::-webkit-details-marker]:hidden">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-5 px-6 py-[22px] font-[family-name:var(--font-display)] text-[17px] font-semibold tracking-[-0.01em] text-[var(--ink)] [&::-webkit-details-marker]:hidden">
         {question}
-        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[var(--bg-muted)] text-[var(--primary)] transition-[transform,background,color] duration-200 group-open:rotate-45 group-open:bg-[var(--primary)] group-open:text-[#100816]">
+        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[var(--bg-muted)] text-[var(--ink)] transition-[transform,background,color] duration-200 group-open:rotate-45 group-open:bg-[var(--primary)] group-open:text-[var(--ink)]">
           <PlusIcon className="h-[14px] w-[14px]" />
         </span>
       </summary>
@@ -163,8 +163,8 @@ export function FaqItem({
 
 export function CheckBadge({ children }: { children: ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-[999px] border border-[var(--border)] bg-white/[0.04] px-[14px] py-2 text-[13px] font-medium text-[var(--ink-2)]">
-      <Check className="h-[14px] w-[14px] text-[var(--primary)]" strokeWidth={2.4} />
+    <span className="inline-flex items-center gap-1.5 rounded-[999px] border border-[var(--border)] bg-white px-[14px] py-2 text-[13px] font-medium text-[var(--ink-2)]">
+      <Check className="h-[14px] w-[14px] text-[var(--ink)]" strokeWidth={2.4} />
       {children}
     </span>
   )

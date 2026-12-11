@@ -20,7 +20,7 @@ export function SubscriptionSuccessPanel({
       <div className="mx-auto mb-8 grid h-20 w-20 place-items-center rounded-[28px] border border-[rgba(115,225,191,0.24)] bg-[var(--success-50)] text-[var(--success)]">
         <Check className="h-10 w-10" strokeWidth={2.4} />
       </div>
-      <h1 className="mb-5 font-[var(--font-display)] text-[clamp(36px,5vw,64px)] font-bold leading-[1.05] tracking-[-0.04em]">
+      <h1 className="mb-5 font-[family-name:var(--font-display)] text-[clamp(36px,5vw,64px)] font-bold leading-[1.05] tracking-[-0.04em]">
         Seu acesso esta quase pronto.
       </h1>
       <p className="mx-auto mb-8 max-w-[620px] text-[18px] leading-[1.7] text-[var(--slate)]">

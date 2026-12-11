@@ -25,6 +25,7 @@
     background: var(--surface);
     color: var(--ink);
     font-family: var(--font-body);
+    font-synthesis: none;
     font-size: 16px;
     line-height: 1.55;
     text-rendering: optimizeLegibility;

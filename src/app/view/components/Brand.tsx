@@ -1,6 +1,5 @@
 import clsx from 'clsx'
 
-import logoLight from '@/assets/logo_outlined_light.png'
 
 type BrandProps = {
   href?: string
@@ -23,7 +22,7 @@ export function Brand({
     <a
       href={href}
       className={clsx(
-        'flex font-[var(--font-display)] text-[20px] font-bold tracking-[-0.02em] text-[var(--ink)]',
+        'flex font-[family-name:var(--font-display)] text-[24px] font-normal tracking-[-0.02em] text-[var(--ink)]',
         orientation === 'vertical'
           ? 'flex-col items-start gap-3'
           : 'items-center gap-[10px]',
@@ -32,20 +31,20 @@ export function Brand({
     >
       <span
         className={clsx(
-          'grid h-[54px] w-[44px] place-items-center overflow-hidden',
+          'grid h-[40px] w-[40px] place-items-center overflow-hidden rounded-[11px]',
           logoWrapperClassName,
         )}
       >
         <img
-          src={logoLight}
+          src="/oab/assets/cognix/icon.png"
           alt=""
           className={clsx(
-            'h-[52px] w-auto drop-shadow-[0_10px_20px_rgba(216,173,77,0.28)]',
+            'h-full w-full object-cover',
             logoClassName,
           )}
         />
       </span>
-      <span className={clsx('leading-none', textClassName)}>Cognix.</span>
+      <span className={clsx('leading-none tracking-[-0.04em]', textClassName)}>cognix</span>
     </a>
   )
 }

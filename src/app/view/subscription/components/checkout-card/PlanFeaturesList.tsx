@@ -8,7 +8,7 @@ export function PlanFeaturesList({ features }: { features: string[] }) {
           key={feature}
           className="flex items-start gap-3 text-[14px] text-[var(--ink-2)]"
         >
-          <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-[6px] bg-[var(--primary-50)] text-[var(--primary)]">
+          <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-[6px] bg-[var(--primary-50)] text-[var(--ink)]">
             <Check className="h-3 w-3" strokeWidth={3} />
           </span>
           {feature}

@@ -12,7 +12,7 @@ export function PlanSummary({
         <span className="text-[14px] text-[var(--slate)]">
           Plano selecionado
         </span>
-        <strong className="text-right font-[var(--font-display)] text-[18px]">
+        <strong className="text-right font-[family-name:var(--font-display)] text-[18px]">
           {selectedPlan.name}
         </strong>
       </div>
@@ -20,7 +20,7 @@ export function PlanSummary({
         <span className="text-[14px] text-[var(--slate)]">
           {checkoutPriceLabel}
         </span>
-        <span className="font-[var(--font-display)] text-[30px] font-bold leading-none text-[var(--primary)]">
+        <span className="font-[family-name:var(--font-display)] text-[30px] font-bold leading-none text-[var(--ink)]">
           {checkoutDisplayPrice}
         </span>
       </div>
