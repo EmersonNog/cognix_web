@@ -17,8 +17,8 @@ const COGNIX_LINKS: FooterLink[] = [
 ]
 
 const LEGAL_LINKS: FooterLink[] = [
-  { label: 'Termos de uso', href: 'https://mkt.cognix-hub.com/termos-de-uso', external: true },
-  { label: 'Política de privacidade', href: 'https://mkt.cognix-hub.com/politica-de-privacidade', external: true },
+  { label: 'Termos de uso', href: 'https://cognix-hub.com/termos-de-uso', external: true },
+  { label: 'Política de privacidade', href: 'https://cognix-hub.com/politica-de-privacidade', external: true },
 ]
 
 const colTitle = 'text-[12px] font-extrabold tracking-[.16em] text-ink uppercase'

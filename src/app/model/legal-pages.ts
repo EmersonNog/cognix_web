@@ -23,7 +23,7 @@ export const legalPages = [
       {
         title: '1. Sobre o Cognix e estes termos',
         paragraphs: [
-          'O Cognix é um app de estudos com questões de provas, trilha de estudos, redação, chat com inteligência artificial, análise de desempenho, plano da semana, flashcards, mapas mentais e salas multiplayer. Ele está disponível para Android, iOS e por este site (mkt.cognix-hub.com).',
+          'O Cognix é um app de estudos com questões de provas, trilha de estudos, redação, chat com inteligência artificial, análise de desempenho, plano da semana, flashcards, mapas mentais e salas multiplayer. Ele está disponível para Android, iOS e por este site (cognix-hub.com).',
           'Estes termos valem para o app, para as assinaturas e para este site. Ao criar uma conta ou usar o Cognix, você concorda com eles. Se não concordar, não use o serviço.',
         ],
       },
