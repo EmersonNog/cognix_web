@@ -134,11 +134,11 @@ export function FooterSection() {
               </p>
               <a
                 className="mt-3.5 inline-block text-[15px] font-semibold text-ink underline-offset-3 hover:underline"
-                href="https://cognix-hub.com"
+                href="https://app.cognix-hub.com"
                 target="_blank"
                 rel="noopener"
               >
-                cognix-hub.com
+                app.cognix-hub.com
               </a>
               {/* TODO: e-mail de suporte e perfis sociais (Instagram, TikTok, LinkedIn) do Cognix não informados */}
             </div>
