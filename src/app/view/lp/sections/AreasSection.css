@@ -1,0 +1,6 @@
+/* "Pulo" da meta de questões ao mudar o plano. */
+@keyframes areas-bump {
+  40% {
+    transform: scale(1.12);
+  }
+}

@@ -1,5 +1,6 @@
 import clsx from 'clsx'
 
+import cognixIcon from '@/assets/lp/cognix/icon.png'
 
 type BrandProps = {
   href?: string
@@ -36,7 +37,7 @@ export function Brand({
         )}
       >
         <img
-          src="/oab/assets/cognix/icon.png"
+          src={cognixIcon}
           alt=""
           className={clsx(
             'h-full w-full object-cover',

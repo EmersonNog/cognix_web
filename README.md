@@ -1,73 +1,34 @@
-# React + TypeScript + Vite
+# cognix_web
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Site do Cognix (mkt.cognix-hub.com): React 19 + TypeScript + Vite + Tailwind CSS 4.
 
-Currently, two official plugins are available:
+## Rotas
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Rota | Tela |
+|---|---|
+| `/` | LP de pré-lançamento da OAB (`src/app/view/lp/LpPageView.tsx`). `/oab/` redireciona para `/`. |
+| `/termos-de-uso`, `/politica-de-privacidade`, `/politica-de-cookies` | Páginas legais |
+| `/assinatura` | Checkout (AbacatePay) |
+| `/contato` | Contato |
 
-## React Compiler
+## LP da OAB
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Seções:** um componente por seção em `src/app/view/lp/sections/`, na ordem montada em `LpPageView.tsx`.
+  As faixas de CTA entre as dobras ficam em `sections/foldCtas.tsx`.
+- **Oferta e prova:** preço, dias, plano do checkout e data da 1ª fase em `src/app/model/lp/offer.ts`.
+- **Visual:** tema do Tailwind em `src/styles/lp.css` (`bg-paper`, `text-ink`, `bg-lime`, `font-display`…).
+  Classes-base reutilizáveis em `src/app/view/lp/ui/classes.ts`, botão em `ui/Button.tsx`, `cn()` em `ui/cn.ts`.
+- **Comportamento global:** contagem regressiva (`controller/lp/useCountdown.ts`), entrada ao rolar
+  (`sr(i)` de `controller/lp/useScrollReveal.ts`), barra de progresso/navegação lateral/parallax (`view/lp/ScrollLayer.tsx`).
+- **Checkout:** todo botão de compra tem `data-checkout`; o clique dispara o evento `cognix:checkout`
+  em `controller/lp/useLpGlobalClicks.ts`, onde entra a integração com a API.
+- **Imagens:** `src/assets/lp/` (importadas nos componentes).
 
-## Expanding the ESLint configuration
+## Comandos
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run dev          # servidor local
+npm run build        # tsc + build de produção em dist/
+npm run lint
+npm run deploy:prod  # build + envio para o servidor (scripts/deploy-prod.ps1)
 ```

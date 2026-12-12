@@ -1,0 +1,81 @@
+/*
+  Identidade da LP (OAB) como tema do Tailwind 4.
+  Cores: bg-paper, bg-ink, text-lime, border-line, text-muted… (opacidade: border-ink/10, bg-ink/[.06]).
+  Fontes: font-sans (Archivo), font-display (Archivo Black), font-serif (Cinzel).
+*/
+@theme {
+  --color-paper: #f1f2ee;
+  --color-paper-2: #f6f7f4;
+  --color-line: #e3e4e0;
+  --color-ink: #1b1d1f;
+  --color-ink-2: #202325;
+  --color-ink-3: #26292c;
+  --color-muted: #5f6368;
+  --color-dim: #8a8e93;
+  --color-on-dark: #f4f5f2;
+  --color-on-dark-muted: #a9adb2;
+  --color-lime: #c6ff00;
+  --color-lime-dim: #a6d600;
+  --color-lime-ink: #4f6b00;
+  --color-success: #1e7f3c;
+  --color-danger: #d7261e;
+
+  --font-sans: "Archivo", system-ui, sans-serif;
+  --font-display: "Archivo Black", "Archivo", sans-serif;
+  --font-serif: "Cinzel", Georgia, serif;
+
+  --shadow-lp: 0 18px 50px -20px rgba(27, 29, 31, 0.35);
+  --shadow-glow: 0 0 120px 40px rgba(198, 255, 0, 0.35);
+  --shadow-btn-primary: 0 10px 30px -10px rgba(166, 214, 0, 0.8);
+
+  --animate-cx-ripple: cx-ripple 0.6s ease-out forwards;
+
+  @keyframes cx-ripple {
+    to {
+      transform: scale(2.4);
+      opacity: 0;
+    }
+  }
+}
+
+/*
+  Em camadas, para os utilitários do Tailwind vencerem (como as regras #id da seção venciam no CSS antigo):
+  um elemento com outline, opacity, transform ou transition próprios mantém os seus.
+*/
+@layer base {
+  html {
+    scroll-padding-top: 16px;
+  }
+
+  .lp :focus-visible {
+    outline: 2px solid var(--color-lime);
+    outline-offset: 3px;
+  }
+}
+
+/* Entradas ao rolar (controller/lp/useScrollReveal): alvos marcados com sr(i) */
+@layer components {
+  .cx-sr-on [data-sr] {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--cx-d, 0ms),
+      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--cx-d, 0ms);
+  }
+
+  .cx-sr-on [data-sr='pop'] {
+    transform: translateY(18px) scale(0.97);
+  }
+
+  .cx-sr-on [data-sr][data-sr-in] {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cx-sr-on [data-sr] {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}

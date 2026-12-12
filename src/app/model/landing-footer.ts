@@ -4,10 +4,10 @@ export const footerColumns: FooterColumn[] = [
   {
     title: 'Produto',
     links: [
-      { href: '/oab/#whatsapp', label: 'Trilha' },
-      { href: '/oab/#mapa-mental', label: 'Mapa mental' },
-      { href: '/oab/#oferta', label: 'Pré-lançamento' },
-      { href: '/oab/#faq', label: 'Perguntas' },
+      { href: '/#whatsapp', label: 'Trilha' },
+      { href: '/#mapa-mental', label: 'Mapa mental' },
+      { href: '/#oferta', label: 'Planos' },
+      { href: '/#faq', label: 'Perguntas' },
     ],
   },
   {

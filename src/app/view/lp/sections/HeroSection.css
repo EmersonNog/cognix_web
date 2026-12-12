@@ -1,0 +1,31 @@
+/* Animações do #hero (capas e cards flutuando, tela do celular rolando). */
+@keyframes hero-float {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* Anima a propriedade `translate` (como no original): sobrepõe o parallax inline dos cards. */
+@keyframes hero-float-r {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+@keyframes hero-scroll {
+  0%,
+  18% {
+    transform: translateY(0);
+  }
+  50%,
+  68% {
+    transform: translateY(-300px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}

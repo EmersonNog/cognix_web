@@ -1,0 +1,11 @@
+/* Entrada dos nós do mapa mental (troca de matéria / mapa liberado). */
+@keyframes mapa-mental-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

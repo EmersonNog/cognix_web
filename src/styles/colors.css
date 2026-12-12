@@ -1,4 +1,4 @@
-/* Identidade Cognix (mesma da LP em public/oab): off-white, preto e verde-limão */
+/* Identidade Cognix (mesma da LP, ver styles/lp.css): off-white, preto e verde-limão */
 :root {
   --primary: #c6ff00;
   --primary-600: #b4ea00;
@@ -37,6 +37,5 @@
   --radius-lg: 28px;
   --radius-pill: 999px;
 
-  --font-display: "Archivo Black", "Archivo", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Archivo", ui-sans-serif, system-ui, sans-serif;
 }

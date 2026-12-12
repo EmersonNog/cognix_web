@@ -3,6 +3,7 @@ import { useLandingPageController } from '@/app/controller/useLandingPageControl
 import { ContactPageView } from '@/app/view/ContactPageView'
 import { LegalPageView } from '@/app/view/LegalPageView'
 import { SubscriptionPageView } from '@/app/view/SubscriptionPageView'
+import { LpPageView } from '@/app/view/lp/LpPageView'
 
 function App() {
   useMetaPixelPageTracking()
@@ -22,9 +23,12 @@ function App() {
     return <SubscriptionPageView isScrolled={isScrolled} />
   }
 
-  // A página inicial agora é a LP estática em public/oab (rota /oab).
-  window.location.replace(`/oab/${window.location.hash}`)
-  return null
+  // Links antigos para /oab/ continuam funcionando: a LP agora mora na raiz.
+  if (window.location.pathname.replace(/\/+$/, '') === '/oab') {
+    window.history.replaceState(null, '', `/${window.location.hash}`)
+  }
+
+  return <LpPageView />
 }
 
 export default App

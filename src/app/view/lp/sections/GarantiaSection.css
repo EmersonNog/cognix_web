@@ -1,0 +1,7 @@
+/* Entrada dos passos do teste grátis */
+@keyframes garantia-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}

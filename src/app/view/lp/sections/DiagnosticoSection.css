@@ -1,0 +1,21 @@
+/* Troca de pergunta: entra pela direita (avançar) ou pela esquerda (voltar) */
+@keyframes diagnostico-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes diagnostico-in-back {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,16 @@
+@keyframes whatsapp-bar {
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes whatsapp-pop {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}

@@ -1,0 +1,22 @@
+@keyframes integracoes-float {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes integracoes-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes integracoes-blink {
+  50% {
+    opacity: 0;
+  }
+}

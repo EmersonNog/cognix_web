@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./styles/colors.css";
+@import "./styles/lp.css";
 
 @layer base {
   *,
