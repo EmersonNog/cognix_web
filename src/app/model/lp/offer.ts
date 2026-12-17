@@ -22,4 +22,5 @@ export const LP_EXAM_START = new Date('2027-01-10T13:00:00-03:00')
 
 export const LP_LINKS = {
   playStore: 'https://play.google.com/store/apps/details?id=com.cognixhub.app',
+  appStore: 'https://apps.apple.com/br/app/cognix/id6813559888',
 } as const

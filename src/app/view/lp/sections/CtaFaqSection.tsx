@@ -119,8 +119,7 @@ export function CtaFaqSection() {
             <span className={cn(hl, 'mt-1 inline-block px-[.16em] pt-0 pb-[.04em]')}>agora</span>
           </h2>
           <div className="mt-[34px] flex flex-wrap justify-center gap-3" {...sr(2)}>
-            {/* TODO: link da App Store (app ainda sem id publicado) */}
-            <a href="#" className={storeCls}>
+            <a href={LP_LINKS.appStore} target="_blank" rel="noopener" className={storeCls}>
               <img className="size-[26px] object-contain" src={appStore} alt="" />
               <StoreLabel small="Baixar na" name="App Store" />
             </a>

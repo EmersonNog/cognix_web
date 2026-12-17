@@ -154,8 +154,7 @@ export function FooterSection() {
                     <strong className={storeName}>Google Play</strong>
                   </span>
                 </a>
-                {/* TODO: link da App Store (app ainda sem id publicado) */}
-                <a href="#" className={store}>
+                <a href={LP_LINKS.appStore} target="_blank" rel="noopener" className={store}>
                   <img src={appStore} alt="" className="size-6 object-contain" />
                   <span>
                     <small className={storeSmall}>Baixar na</small>
